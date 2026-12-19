@@ -1,0 +1,10 @@
+server.py
+__pycache__/
+*.pyc
+*.log
+*.xlsx
+scratch_check.py
+scratch_part2.js
+backup_pre_*/
+.DS_Store
+Thumbs.db

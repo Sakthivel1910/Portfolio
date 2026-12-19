@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAKTHIVEL &bull; Unity Game Developer &amp; 3D Technical Artist</title>
+  <link rel="stylesheet" href="tailwind.css?v=74.0" />
+  <link rel="stylesheet" href="style.css?v=74.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    media="print" onload="this.media='all'" />
+</head>
+
+<body>
+  <!-- Dynamic Comic Book Valentine's Halftone Paper & Animated Hearts / Stars -->
+  <div class="space-blueprint-grid" aria-hidden="true"></div>
+  <canvas id="comic-dynamic-bg" aria-hidden="true"></canvas>
+
+  <div class="top-progress-bar"><div class="top-progress-fill" id="scroll-progress-bar"></div></div>
+
+  <!-- Collapsible Comic Pill Dock (opened via Peek-a-Boo Cat Toggle) -->
+  <nav id="floating-pill-dock" class="floating-pill-dock" aria-label="Section navigation" aria-hidden="true">
+    <span class="dock-brand">SAKTHIVEL</span>
+    <a href="#hero-section" class="dock-link is-active" data-nav-target="hero-section">Overview</a>
+    <a href="#games-section" class="dock-link" data-nav-target="games-section">Games</a>
+    <a href="#models-section" class="dock-link" data-nav-target="models-section">3D Showcase</a>
+    <a href="#models-gallery-section" class="dock-link" data-nav-target="models-gallery-section">3D Models</a>
+    <a href="#assets-2d-section" class="dock-link" data-nav-target="assets-2d-section">2D Kit</a>
+    <a href="#experience-section" class="dock-link" data-nav-target="experience-section">Experience</a>
+    <a href="#skills-contact-section" class="dock-link" data-nav-target="skills-contact-section">Contact</a>
+  </nav>
+
+  <!-- Comic Bullet Continuous Wind Trail Canvas & Cursor -->
+  <canvas id="comic-bullet-trail" class="comic-bullet-trail" aria-hidden="true"></canvas>
+  <div id="comic-bullet-cursor" class="comic-bullet-cursor" aria-hidden="true">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(-135 18 18)">
+        <!-- Brass Cartridge -->
+        <rect x="6" y="13" width="12" height="10" rx="2" fill="#facc15" stroke="#111827" stroke-width="2.4"/>
+        <line x1="9" y1="13" x2="9" y2="23" stroke="#111827" stroke-width="2"/>
+        <!-- Crimson-Copper Ogive Tip -->
+        <path d="M18 13 H23 C28 13 32 16 33 18 C32 20 28 23 23 23 H18 Z" fill="#e11d48" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Specular Shine -->
+        <path d="M19 15.5 H24 C26.5 15.5 28.5 16.5 29.5 17.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- State-Driven Comic Joystick Navigation Trigger (New Gamepad when Closed, Old Stick when Open) -->
+  <button id="comic-cat-nav-toggle" type="button" class="comic-cat-toggle is-modern-joy" aria-expanded="false" aria-controls="floating-pill-dock" title="Open section menu">
+    <span class="comic-cat-bubble">MENU</span>
+    <span class="joystick-morph-stage">
+      <!-- Old Retro Arcade Joystick (Gear-Shift Animation on Click) -->
+      <svg id="joy-old-svg" class="comic-cat-svg joy-layer joy-old" viewBox="0 0 112 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="14" y="50" width="84" height="24" rx="8" fill="#fffdf7" stroke="#111827" stroke-width="4"/>
+        <rect x="18" y="64" width="76" height="8" rx="3" fill="#fda4af"/>
+        <ellipse cx="44" cy="54" rx="14" ry="5" fill="#111827"/>
+        <circle cx="76" cy="59" r="5" fill="#facc15" stroke="#111827" stroke-width="2.5"/>
+        <circle cx="88" cy="56" r="4.5" fill="#e11d48" stroke="#111827" stroke-width="2.5"/>
+        <g class="joy-stick-lever">
+          <rect x="39" y="25" width="10" height="29" rx="3" fill="#e2e8f0" stroke="#111827" stroke-width="3.5"/>
+          <line x1="42.5" y1="28" x2="42.5" y2="50" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="44" cy="18" r="14" fill="#e11d48" stroke="#111827" stroke-width="4"/>
+          <circle cx="39" cy="13" r="4" fill="#ffffff" opacity="0.88"/>
+          <circle cx="35.5" cy="17.5" r="1.6" fill="#ffffff" opacity="0.7"/>
+        </g>
+      </svg>
+
+      <!-- Modern Console Gamepad (Button-Press Animation on Click) -->
+      <svg id="joy-new-svg" class="comic-cat-svg joy-layer joy-new" viewBox="0 0 112 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Controller Body & Grips -->
+        <path d="M22 24 C22 18 28 15 36 15 H76 C84 15 90 18 90 24 L98 56 C100 66 91 73 82 68 L71 58 H41 L30 68 C21 73 12 66 14 56 Z"
+          fill="#fffdf7" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+        <!-- D-Pad Left -->
+        <path d="M31 32 H37 V38 H43 V44 H37 V50 H31 V44 H25 V38 H31 Z" fill="#111827"/>
+        <!-- Twin Thumbsticks -->
+        <circle cx="45" cy="51" r="6" fill="#e2e8f0" stroke="#111827" stroke-width="2.5"/>
+        <circle cx="67" cy="51" r="6" fill="#e2e8f0" stroke="#111827" stroke-width="2.5"/>
+        <!-- Action Buttons Right (Animate Pressing Down on Click) -->
+        <g class="joy-press-btns">
+          <circle cx="78" cy="31" r="4.3" fill="#facc15" stroke="#111827" stroke-width="2.3"/>
+          <circle cx="86" cy="39" r="4.3" fill="#e11d48" stroke="#111827" stroke-width="2.3"/>
+          <circle cx="70" cy="39" r="4.3" fill="#38bdf8" stroke="#111827" stroke-width="2.3"/>
+          <circle cx="78" cy="47" r="4.3" fill="#4ade80" stroke="#111827" stroke-width="2.3"/>
+        </g>
+      </svg>
+    </span>
+  </button>
+
+  <main class="space-main">
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 01: OPEN-SPACE HERO (FLOATING DIRECTLY IN THE UNIVERSE)           -->
+    <!-- ========================================================================= -->
+    <section id="hero-section" class="hero-open-space" data-section="hero">
+      <div class="hero-top-grid">
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="avatar-frame space-float" id="hero-avatar-frame" data-cursor="PHOTO" title="Click to upload profile photo">
+              <div id="photo-empty-state" class="flex flex-col items-center justify-center text-center">
+                <i data-lucide="user" class="w-7 h-7 text-cyan-300"></i>
+              </div>
+              <img id="photo-img-element" src="" alt="Sakthivel Profile"
+                class="absolute inset-0 w-full h-full object-cover hidden" />
+              <label for="photo-file-input" class="avatar-overlay">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+                <span>Upload</span>
+              </label>
+              <input type="file" id="photo-file-input" accept="image/*" class="hidden" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-mono text-xs text-cyan-300 uppercase tracking-[0.2em]">
+                Unity &bull; Blender &bull; C# Game Development
+              </div>
+              <div class="font-mono text-xs text-slate-400">
+                Tamil Nadu, India &bull; Open to Game Studios &amp; 3D Teams
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h1 class="hero-headline">SAKTHIVEL</h1>
+            <p class="text-xl sm:text-2xl font-bold text-slate-100 mb-3">
+              Game Developer
+            </p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+              Passionate Game Developer skilled in Unity Engine, Blender, C#, 3D modeling, and 3D animation. Eager to contribute to dynamic game development teams and build engaging, high-quality player experiences.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="space-chip"><i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-cyan-300"></i>Unity Engine</span>
+            <span class="space-chip"><i data-lucide="box" class="w-3.5 h-3.5 text-violet-300"></i>Blender</span>
+            <span class="space-chip"><i data-lucide="film" class="w-3.5 h-3.5 text-cyan-300"></i>3D Animation</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#games-section" class="space-btn-primary" data-cursor="EXPLORE">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>Explore Games &amp; 3D Work</span>
+            </a>
+            <a href="#skills-contact-section" class="space-btn-ghost" data-cursor="CONTACT">
+              <i data-lucide="mail" class="w-4 h-4 text-cyan-300"></i>
+              <span>Hire Me</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Metrics Strip Directly in Space -->
+      <div class="floating-stat-strip">
+        <div class="floating-stat-item space-float space-media-lift">
+          <div class="text-2xl font-bold text-cyan-300 font-display">8.2 CGPA</div>
+          <div class="font-mono text-xs text-slate-400">B.E. Computer Science</div>
+        </div>
+        <div class="floating-stat-item space-float-slow space-media-lift">
+          <div class="text-2xl font-bold text-white font-display">Unity 3D</div>
+          <div class="font-mono text-xs text-slate-400">Primary Engine &amp; C#</div>
+        </div>
+        <div class="floating-stat-item space-float space-media-lift">
+          <div class="text-2xl font-bold text-cyan-300 font-display">G-Forge</div>
+          <div class="font-mono text-xs text-slate-400">Community Founder</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 02: FEATURED UNITY GAMES (BORDERLESS IN SPACE)                    -->
+    <!-- ========================================================================= -->
+    <section id="games-section" class="section-block" data-section="games">
+      <div class="section-header reveal-block">
+        <div>
+          <div class="section-eyebrow">
+            <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+            <span>Unity &bull; C# Game Development &bull; Playable WebGL</span>
+          </div>
+          <h2 class="section-title">Featured Games &amp; Mechanics</h2>
+        </div>
+        <p class="section-subtitle">
+          Playable Unity builds, 3D psychological horror prototypes, physics slicing, and mobile runners floating directly in open space.
+        </p>
+      </div>
+
+      <div id="games-showcase-list" class="games-showcase-list"></div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 03: ALL 11 3D MODELS (NO OUTER BOXES — FLOATING IN SPACE)         -->
+    <!-- ========================================================================= -->
+    <section id="models-section" class="section-block" data-section="models">
+      <div class="section-header reveal-block">
+        <div>
+          <div class="section-eyebrow">
+            <i data-lucide="cuboid" class="w-4 h-4"></i>
+            <span>Blender Cycles &bull; Hard-Surface &amp; Environments &bull; 2023 to 2024</span>
+          </div>
+          <h2 class="section-title">3D Model Showcase</h2>
+        </div>
+        <p class="section-subtitle">
+          11 complete 3D models &mdash; every detail render and showcase reel with hover wireframe preview.
+        </p>
+      </div>
+
+      <div id="models-reel-list" class="models-reel-list"></div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 04: 3D STILL RENDERS & HARD-SURFACE SHOWCASE + 3D SLIDER          -->
+    <!-- ========================================================================= -->
+    <section id="models-gallery-section" class="section-block" data-section="models-gallery">
+      <div class="section-header reveal-block">
+        <div>
+          <div class="section-eyebrow">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span>Hard-Surface &amp; Product Renders</span>
+          </div>
+          <h2 class="section-title" id="target-g3d-title">3D Models</h2>
+        </div>
+      </div>
+
+      <div id="img-models-grid" class="still-showcase-grid"></div>
+
+      <!-- Centered Single-Viewport Showcase Slider -->
+      <div id="slider-3d-showcase" class="slider-3d-shell reveal-block">
+        <div class="slider-3d-title-pill">Showcase Slider</div>
+
+        <div id="slider-3d-stage" class="slider-3d-viewport space-float space-media-lift group" data-cursor="SLIDE">
+          <img id="slider-3d-img" src="assets/blender/car_profile.png" alt="3D Model Showcase"
+            class="absolute inset-0 w-full h-full object-cover" />
+          <img id="slider-3d-img-buffer" src="" alt="3D Model Showcase Transition"
+            class="absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none" />
+          <div id="slider-3d-scanline"
+            class="hidden absolute top-0 bottom-0 w-[2px] bg-cyan-300 pointer-events-none z-20"
+            style="box-shadow: 0 0 18px 4px rgba(56, 242, 255, 0.9);"></div>
+          <img id="slider-3d-topology-img" src="" alt="Topology Wireframe"
+            class="hidden absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10" />
+
+          <button id="btn-3d-slider-prev" type="button" class="slider-arrow-btn slider-arrow-prev"
+            title="Previous 3D Model Image">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="btn-3d-slider-next" type="button" class="slider-arrow-btn slider-arrow-next"
+            title="Next 3D Model Image">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 05: 2D GAME WORKS & MODULAR CITY PACK (32 SPRITES)                -->
+    <!-- ========================================================================= -->
+    <section id="assets-2d-section" class="section-block" data-section="assets-2d">
+      <div class="section-header reveal-block">
+        <div>
+          <div class="section-eyebrow">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+            <span>Adobe Photoshop 2D Art &amp; Environment Kit &bull; 32 Sprites</span>
+          </div>
+          <h2 class="section-title">2D Game Works &amp; Modular City Assets</h2>
+        </div>
+        <p class="section-subtitle">
+          Auto-cycling sprite inspector paired with a live layered parallax street composite.
+        </p>
+      </div>
+
+      <div class="assets-2d-top reveal-block">
+        <div class="flex flex-col gap-4">
+          <div id="inspector-2d-stage"
+            class="relative w-full aspect-video rounded-2xl overflow-hidden border border-cyan-400/40 shadow-2xl cad-sprite-grid-bg flex items-center justify-center p-5 group cursor-pointer space-float space-media-lift"
+            data-cursor="INSPECT">
+            <button id="btn-inspect-2d-open" type="button" title="Inspect Full Size"
+              class="absolute top-3 left-3 hud-pill z-20 cursor-pointer">
+              <i data-lucide="scan" class="w-3.5 h-3.5"></i>
+              <span>Inspect</span>
+            </button>
+
+            <div class="absolute top-3 right-3 flex items-center gap-1.5 z-20">
+              <span id="inspector-2d-loop-pill" class="hud-pill">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
+                <span>Auto-Loop</span>
+              </span>
+              <span id="inspector-2d-cat" class="hud-pill">Vehicles</span>
+            </div>
+
+            <img id="inspector-2d-img" src="assets/blender/2D%20Game%20Assets/pizza%20bicke.png" loading="lazy"
+              decoding="async" alt="Selected 2D Sprite"
+              class="max-w-full max-h-[82%] object-contain transition-all duration-300 pointer-events-none" />
+
+            <div
+              class="comic-caption-strip absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-lg font-mono text-[10px] flex items-center justify-between gap-2 z-20 pointer-events-none">
+              <span id="inspector-2d-file" class="truncate">File: pizza bicke.png &bull; Photoshop PNG</span>
+              <span id="inspector-2d-res" class="font-bold shrink-0">648 &times; 456 px</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 id="inspector-2d-name" class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                Pizza Delivery Scooter</h3>
+              <span class="hud-pill">Adobe Photoshop</span>
+            </div>
+            <p id="inspector-2d-desc" class="text-xs sm:text-sm text-slate-300 font-mono leading-relaxed">
+              Hand-crafted in Adobe Photoshop for modular 2D side-scrolling city games. All 32 sprites cycle automatically &mdash; click Inspect or any tile below to view full resolution.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <div id="diorama-2d-stage"
+            class="diorama-animated relative w-full aspect-video rounded-2xl overflow-hidden border border-cyan-400/35 shadow-2xl bg-[#6ecdf4] select-none space-float-slow space-media-lift">
+            <img src="assets/blender/2D%20Game%20Assets/Background.png" loading="lazy" decoding="async"
+              alt="2D Sky Backdrop" class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" />
+            <img src="assets/blender/2D%20Game%20Assets/SecondBackground.png" loading="lazy" decoding="async"
+              alt="2D City Skyline"
+              class="diorama-layer-sky absolute inset-x-0 bottom-[10%] w-full h-[78%] object-cover object-bottom opacity-95 z-10 pointer-events-none" />
+            <img src="assets/blender/2D%20Game%20Assets/Cloud_1.png" loading="lazy" decoding="async" alt="Cloud 1"
+              class="diorama-cloud diorama-layer-sky absolute top-[8%] left-[7%] w-[19%] h-auto z-10 pointer-events-none" />
+            <img src="assets/blender/2D%20Game%20Assets/Cloud_2.png" loading="lazy" decoding="async" alt="Cloud 2"
+              class="diorama-cloud diorama-layer-sky absolute top-[15%] left-[44%] w-[16%] h-auto z-10 pointer-events-none"
+              style="animation-delay: -3s;" />
+            <img src="assets/blender/2D%20Game%20Assets/Cloud_4.png" loading="lazy" decoding="async" alt="Cloud 4"
+              class="diorama-cloud diorama-layer-sky absolute top-[10%] right-[8%] w-[15%] h-auto z-10 pointer-events-none"
+              style="animation-delay: -6s;" />
+            <div
+              class="diorama-layer-city absolute inset-x-0 bottom-[11.5%] flex items-end justify-between px-3 z-20 pointer-events-none">
+              <img src="assets/blender/2D%20Game%20Assets/Building_2.png" loading="lazy" decoding="async"
+                alt="Building 2" class="w-[18%] h-auto object-contain" />
+              <img src="assets/blender/2D%20Game%20Assets/Building_5.png" loading="lazy" decoding="async"
+                alt="Building 5" class="w-[16%] h-auto object-contain" />
+              <img src="assets/blender/2D%20Game%20Assets/House.png" loading="lazy" decoding="async" alt="Saloon House"
+                class="w-[21%] h-auto object-contain" />
+              <img src="assets/blender/2D%20Game%20Assets/Building_6.png" loading="lazy" decoding="async"
+                alt="Building 6" class="w-[20%] h-auto object-contain" />
+              <img src="assets/blender/2D%20Game%20Assets/building%20_1.png" loading="lazy" decoding="async"
+                alt="Building 1" style="width: 22%; height: auto; object-fit: contain;" />
+            </div>
+            <img src="assets/blender/2D%20Game%20Assets/dray%20tree_1.png" loading="lazy" decoding="async"
+              alt="Dry Tree"
+              class="diorama-layer-props absolute z-20 pointer-events-none" style="bottom: 11.5%; left: 1%; width: 7%; height: auto;" />
+            <img src="assets/blender/2D%20Game%20Assets/Bush_1.png" loading="lazy" decoding="async" alt="Bush"
+              class="diorama-layer-props absolute z-20 pointer-events-none" style="bottom: 11.5%; left: 20%; width: 5.5%; height: auto;" />
+            <img src="assets/blender/2D%20Game%20Assets/Table.png" loading="lazy" decoding="async" alt="Street Table"
+              class="diorama-layer-props absolute z-20 pointer-events-none" style="bottom: 11.5%; left: 63%; width: 7%; height: auto;" />
+            <img src="assets/blender/2D%20Game%20Assets/Dustbin.png" loading="lazy" decoding="async" alt="Dustbin"
+              class="diorama-layer-props absolute z-20 pointer-events-none" style="bottom: 11.5%; right: 19%; width: 5%; height: auto;" />
+            <img src="assets/blender/2D%20Game%20Assets/Streetlight.png" loading="lazy" decoding="async"
+              alt="Streetlight"
+              class="diorama-layer-props absolute z-20 pointer-events-none" style="bottom: 11.5%; right: 2.5%; width: 7.5%; height: auto;" />
+            <img src="assets/blender/2D%20Game%20Assets/pizza%20bicke.png" loading="lazy" decoding="async"
+              alt="Pizza Delivery Bike"
+              class="diorama-vehicle diorama-layer-props absolute z-30 pointer-events-none" style="bottom: 9.5%; left: 22%; width: 15%; height: auto;" />
+            <img src="assets/blender/2D%20Game%20Assets/Car_1.png" loading="lazy" decoding="async" alt="Car 1"
+              class="diorama-vehicle diorama-layer-props absolute z-30 pointer-events-none"
+              style="bottom: 8.8%; right: 19%; width: 20%; height: auto; animation-delay: -2.2s;" />
+            <img src="assets/blender/2D%20Game%20Assets/Land.png" loading="lazy" decoding="async" alt="Street Ground"
+              class="absolute inset-x-0 bottom-0 w-full h-[12.5%] object-cover z-30 pointer-events-none" />
+
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-40">
+              <span class="hud-pill">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
+                <span>Live 2D Scene Composite</span>
+              </span>
+              <button id="diorama-motion-btn" type="button">Motion: ON</button>
+            </div>
+            <div
+              class="comic-caption-strip absolute bottom-3 left-3 right-3 px-3 py-1 rounded-lg font-mono text-[10px] truncate z-40 pointer-events-none">
+              Assembled 2D Street Pack &bull; Hand-Crafted in Adobe Photoshop (32 Sprites)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-block">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-white/10">
+          <div class="font-mono text-xs text-cyan-300 font-bold flex items-center gap-2">
+            <i data-lucide="grid" class="w-4 h-4"></i>
+            <span>ALL 32 PHOTOSHOP SPRITES IN PACK</span>
+          </div>
+          <div id="filter-2d-bar" class="filter-pill-bar">
+            <button type="button" data-cat-2d="all" class="btn-filter-2d filter-pill is-active">All (32)</button>
+            <button type="button" data-cat-2d="architecture" class="btn-filter-2d filter-pill">Buildings (8)</button>
+            <button type="button" data-cat-2d="vehicles" class="btn-filter-2d filter-pill">Vehicles (4)</button>
+            <button type="button" data-cat-2d="props" class="btn-filter-2d filter-pill">Street Props (9)</button>
+            <button type="button" data-cat-2d="env" class="btn-filter-2d filter-pill">Sky &amp; Nature (11)</button>
+          </div>
+        </div>
+
+        <div id="sprite-2d-grid" class="sprite-grid-2d"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 06: EXPERIENCE, LEADERSHIP & EDUCATION (DIRECTLY IN SPACE)        -->
+    <!-- ========================================================================= -->
+    <section id="experience-section" class="section-block" data-section="experience">
+      <div class="exp-grid">
+        <div class="reveal-block">
+          <div class="section-eyebrow">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>Work History</span>
+          </div>
+          <h2 class="section-title mb-8">Professional Experience</h2>
+
+          <div class="space-y-8">
+            <div class="exp-timeline-item">
+              <span class="timeline-node"></span>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+                <h3 class="text-lg font-bold text-white">3D Animator</h3>
+                <span class="hud-pill">Jun 2025 &ndash; Present</span>
+              </div>
+              <div class="font-mono text-xs text-cyan-300 mb-3">
+                Celebration of Life Animation Studio &bull; Full Time
+              </div>
+              <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                <li>Created high-quality 3D animations for characters, environments, and game-ready props.</li>
+                <li>Worked with the production team to deliver animations matching creative vision and strict deadlines.</li>
+                <li>Used industry-standard tools (Blender) and workflows to ensure optimized render performance.</li>
+              </ul>
+            </div>
+
+            <div class="exp-timeline-item">
+              <span class="timeline-node"></span>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1">
+                <h3 class="text-lg font-bold text-white">VR Walkthrough Intern</h3>
+                <span class="hud-pill">Duration: 2023</span>
+              </div>
+              <div class="font-mono text-xs text-cyan-300 mb-3">
+                ZF Wind Power &bull; Internship
+              </div>
+              <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
+                <li>Developed an interactive Virtual Reality (VR) walkthrough for client presentations and training.</li>
+                <li>Digitally showcased ZF Wind Power facilities and product engineering in 6-DOF.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between gap-6 reveal-block">
+          <div>
+            <div class="section-eyebrow">
+              <i data-lucide="award" class="w-4 h-4"></i>
+              <span>Community Impact</span>
+            </div>
+            <h2 class="section-title mb-6">Leadership &amp; Education</h2>
+
+            <div class="floating-stat-item space-float space-media-lift mb-5">
+              <div class="flex items-center gap-2 text-cyan-300 font-bold text-sm mb-2">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span>Founder &bull; G-Forge Developer Community</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                Founded a developer community at college; conducted bootcamps for juniors and trained them in Unity, Blender and Adobe Photoshop to develop complete games from concept to release.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="hud-pill">Bootcamp Mentor</span>
+                <span class="hud-pill">Unity Workshops</span>
+              </div>
+            </div>
+
+            <div class="floating-stat-item space-float-slow space-media-lift">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h4 class="text-sm font-bold text-white">Bachelors of Computer Science &amp; Eng</h4>
+                <span class="font-mono text-xs font-bold text-cyan-300">8.2 CGPA</span>
+              </div>
+              <div class="font-mono text-xs text-slate-400">
+                Jansons Institute of Technology &bull; 2021 &ndash; 2025
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
+            <span>G K Matric Higher Secondary School</span>
+            <span>2020 &ndash; 2021</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 07: CAPABILITIES & CONTACT (FLOATING IN SPACE)                    -->
+    <!-- ========================================================================= -->
+    <section id="skills-contact-section" class="section-block" data-section="skills-contact">
+      <div class="section-header reveal-block">
+        <div>
+          <div class="section-eyebrow">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+            <span>Arsenal &amp; Proficiencies</span>
+          </div>
+          <h2 class="section-title">Game Development Capabilities</h2>
+        </div>
+        <span class="font-mono text-xs text-slate-400">// Verified Technical Stack</span>
+      </div>
+
+      <div class="skills-grid-4 reveal-block">
+        <div class="floating-skill-tile space-float space-media-lift">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 mb-3">
+            <i data-lucide="box" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-1.5">Unity Engine &amp; C#</h3>
+          <p class="text-xs text-slate-300 font-mono leading-relaxed">
+            Scene composition, gameplay mechanics, C# scripting, object-oriented logic, and physics tuning.
+          </p>
+        </div>
+
+        <div class="floating-skill-tile space-float-slow space-media-lift">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 mb-3">
+            <i data-lucide="shapes" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-1.5">Blender 3D Modeling</h3>
+          <p class="text-xs text-slate-300 font-mono leading-relaxed">
+            Prop creation, character modeling, environment layouts, UV mapping, and rigging.
+          </p>
+        </div>
+
+        <div class="floating-skill-tile space-float space-media-lift">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 mb-3">
+            <i data-lucide="image" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-1.5">2D Sprites &amp; Texturing</h3>
+          <p class="text-xs text-slate-300 font-mono leading-relaxed">
+            Texture maps, 2D game sprites, atmospheric lighting, and clean player UI design.
+          </p>
+        </div>
+
+        <div class="floating-skill-tile space-float-slow space-media-lift">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 mb-3">
+            <i data-lucide="film" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-1.5">3D Animation &amp; Performance</h3>
+          <p class="text-xs text-slate-300 font-mono leading-relaxed">
+            Turntable &amp; gameplay animation, smooth mobile performance, and draw-call optimization.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal-block">
+        <div class="contact-header-row">
+          <div>
+            <div class="hud-pill mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
+              <span>Open to Game Studios &bull; Full Time / Freelance</span>
+            </div>
+            <h2 class="section-title">Let&apos;s Build Extraordinary Games Together</h2>
+          </div>
+
+          <div class="font-mono text-xs text-slate-300 space-y-2">
+            <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-300"></i>Ariyalur, Tamil Nadu, India</div>
+            <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-cyan-300"></i>+91 93423 41328</div>
+            <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-cyan-300"></i>sakthivelramamoorthy3@gmail.com</div>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mb-7">
+          Whether you need an energetic Unity Game Developer or 3D Artist, let&apos;s connect and build immersive player experiences.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="mailto:sakthivelramamoorthy3@gmail.com" id="btn-cta-email" class="space-btn-primary" data-cursor="EMAIL">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Send Email</span>
+          </a>
+          <a href="https://www.linkedin.com/in/sakthivel-r-7b6408253" target="_blank" rel="noopener noreferrer"
+            class="space-btn-ghost" data-cursor="LINK">
+            <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect width="4" height="12" x="2" y="9" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            <span>LinkedIn Profile</span>
+          </a>
+          <button id="btn-cta-copy" type="button" class="space-btn-ghost" data-cursor="COPY">
+            <i data-lucide="copy" class="w-4 h-4 text-cyan-300"></i>
+            <span>Copy Email</span>
+          </button>
+          <a href="https://sakthisakthi9597.wixsite.com/sakthivel-portfolio" target="_blank"
+            rel="noopener noreferrer" class="space-btn-ghost" data-cursor="WIX">
+            <i data-lucide="external-link" class="w-4 h-4 text-cyan-300"></i>
+            <span>Wix 3D Archive</span>
+          </a>
+        </div>
+      </div>
+
+      <footer class="mt-16 pt-6 border-t border-white/10 text-center font-mono text-xs text-slate-500">
+        <p>&copy; 2026 SAKTHIVEL &bull; Unity Game Developer &amp; 3D Technical Artist</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- 2D Sprite Inspect Modal -->
+  <div id="sprite-inspect-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div
+      class="relative w-full max-w-4xl rounded-2xl border border-cyan-400/50 bg-[#050912] shadow-2xl overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-[#020409]">
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <span class="hud-pill">Sprite Inspector</span>
+          <span id="modal-2d-cat" class="text-slate-300 font-bold">Architecture</span>
+          <span id="modal-2d-res" class="text-slate-400 hidden sm:inline">383 &times; 222 px</span>
+        </div>
+        <button id="modal-2d-close" type="button" class="space-btn-ghost py-1.5 px-3">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>Close</span>
+        </button>
+      </div>
+
+      <div class="relative w-full h-[56vh] cad-sprite-grid-bg flex items-center justify-center p-8">
+        <button id="modal-2d-prev" type="button" class="slider-arrow-btn slider-arrow-prev" title="Previous Sprite">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <img id="modal-2d-img" src="" alt="2D Sprite Preview"
+          class="max-w-full max-h-full object-contain drop-shadow-2xl transition-transform duration-200" />
+        <button id="modal-2d-next" type="button" class="slider-arrow-btn slider-arrow-next" title="Next Sprite">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 id="modal-2d-title" class="text-lg font-bold text-white">Corner Shopfront 01</h3>
+          <p id="modal-2d-desc" class="text-xs text-slate-300 font-mono mt-1">Hand-crafted in Adobe Photoshop.</p>
+        </div>
+        <div id="modal-2d-file" class="font-mono text-[11px] text-cyan-300">File: building _1.png</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centered Media Popup Modal -->
+  <div id="media-lightbox" class="studio-lightbox">
+    <div class="relative w-full max-w-3xl rounded-2xl border border-cyan-400/55 bg-[#050912]/95 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-[#020409]">
+        <span id="lightbox-title" class="font-mono text-xs sm:text-sm text-cyan-300 font-bold truncate pr-4">Preview</span>
+        <button id="lightbox-close" type="button" class="space-btn-ghost py-1.5 px-3.5 text-xs">
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>Exit</span>
+        </button>
+      </div>
+      <div id="lightbox-body" class="relative w-full aspect-video bg-black flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <div id="studio-toast" class="studio-toast">Copied to clipboard</div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/lucide.min.js"></script>
+  <script src="script.js?v=74.0"></script>
+</body>
+
+</html>
