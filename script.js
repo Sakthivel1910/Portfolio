@@ -916,7 +916,7 @@ function renderGamesSection() {
     const mediaHtml = game.trailer
       ? `<div>
            <div class="game-media-stage ${floatCls} space-media-lift cursor-pointer group" data-cursor="WATCH" data-lightbox-video="${game.trailer}" data-lightbox-sound="true" data-lightbox-title="${game.title} — Official Trailer">
-             <video id="game-trailer-vid-${game.id}" src="${game.trailer}" muted loop playsinline preload="metadata" class="w-full h-full object-cover game-trailer-video"></video>
+             <video id="game-trailer-vid-${game.id}" src="${game.trailer}" muted loop playsinline preload="auto" class="w-full h-full object-cover game-trailer-video"></video>
              <span class="absolute top-3 left-3 hud-pill">Official Trailer</span>
              <span class="absolute bottom-3 right-3 hud-pill opacity-0 group-hover:opacity-100 transition-opacity"><i data-lucide="volume-2" class="w-3 h-3"></i>Expand &bull; Sound</span>
            </div>
@@ -994,8 +994,9 @@ function renderGamesSection() {
         if (entry.isIntersecting) {
           if (vid.dataset.started !== 'true') {
             vid.dataset.started = 'true';
-            try { vid.currentTime = 0; } catch (_) {}
+            try { vid.currentTime = 0.25; } catch (_) {}
           }
+          if (vid.readyState === 0) vid.load();
           vid.play().catch(() => {});
         } else if (!vid.paused) {
           vid.pause();
@@ -1092,6 +1093,7 @@ function renderModelsSection() {
         const wireVid = document.getElementById(`m-wire-el-${id}`);
         const activeVid = (wrap && wrap.dataset.wireActive === 'true' && wireVid) ? wireVid : mainVid;
         if (entry.isIntersecting) {
+          if (activeVid.readyState === 0) activeVid.load();
           if (activeVid.paused) activeVid.play().catch(() => {});
         } else {
           if (!mainVid.paused) mainVid.pause();
@@ -2127,7 +2129,7 @@ function initComicTrainScrollbar() {
         const dt = Math.min(0.05, Math.max(0.001, (now - lastCruiseTime) / 1000));
         lastCruiseTime = now;
         cruiseY = Math.min(maxScroll, Math.max(0, cruiseY + cruiseDir * 165 * dt));
-        window.scrollTo(0, cruiseY);
+        window.scrollTo(0, Math.round(cruiseY));
         syncTrainPosition();
         if ((cruiseDir === 1 && cruiseY >= maxScroll - 1) || (cruiseDir === -1 && cruiseY <= 1)) {
           setGearState(0);
