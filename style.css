@@ -193,7 +193,6 @@ body {
 .space-btn-primary,
 .space-btn-ghost {
   animation: zeroGTextFloat var(--float-dur, 7.6s) ease-in-out var(--float-delay, 0s) infinite;
-  will-change: transform;
 }
 
 .space-media-lift {
@@ -214,32 +213,118 @@ body {
   z-index: 10;
   max-width: 1380px;
   margin: 0 auto;
-  padding: 3.5rem 1.25rem 7rem;
+  padding: 1.5rem 1.25rem 5.5rem;
 }
 
 @media (min-width: 1024px) {
   .space-main {
-    padding: 4.5rem 2rem 7.5rem;
+    padding: 2rem 2rem 5.5rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .space-main {
+    padding-left: 3.25rem;
   }
 }
 
 .section-block {
-  padding-top: 5.5rem;
-  margin-bottom: 5rem;
+  padding-top: 2.75rem;
+  margin-bottom: 2.5rem;
   scroll-margin-top: 28px;
+}
+
+.section-block:last-of-type {
+  margin-bottom: 0;
+}
+
+.name-key {
+  display: inline-block;
+  position: relative;
+  padding: 0 0.5px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center bottom;
+  cursor: default;
+}
+
+.name-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.hero-headline .name-key {
+  color: var(--val-red) !important;
+  -webkit-text-fill-color: var(--val-red) !important;
+  -webkit-text-stroke: 2.5px var(--ink);
+  text-shadow: 5px 5px 0 var(--ink);
+}
+
+.name-key:hover {
+  z-index: 3;
+}
+
+.name-key:nth-child(odd):hover {
+  transform: translateY(-9px) rotate(-3deg) scale(1.05);
+}
+
+.name-key:nth-child(even):hover {
+  transform: translateY(-6px) rotate(3deg) scale(1.05);
+}
+
+.slider-3d-heading {
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .section-header {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 3rem;
-  padding-bottom: 1.1rem;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.95rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 @media (min-width: 768px) {
-  .section-header {
+  .name-key {
+  display: inline-block;
+  position: relative;
+  padding: 0 0.5px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center bottom;
+  cursor: default;
+}
+
+.name-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.hero-headline .name-key {
+  color: var(--val-red) !important;
+  -webkit-text-fill-color: var(--val-red) !important;
+  -webkit-text-stroke: 2.5px var(--ink);
+  text-shadow: 5px 5px 0 var(--ink);
+}
+
+.name-key:hover {
+  z-index: 3;
+}
+
+.name-key:nth-child(odd):hover {
+  transform: translateY(-9px) rotate(-3deg) scale(1.05);
+}
+
+.name-key:nth-child(even):hover {
+  transform: translateY(-6px) rotate(3deg) scale(1.05);
+}
+
+.slider-3d-heading {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.section-header {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
@@ -292,12 +377,12 @@ body {
    OPEN-SPACE HERO (NO OUTER BORDER / NO SPHERE)
    ============================================================================= */
 .hero-open-space {
-  min-height: calc(100vh - 110px);
+  min-height: calc(100vh - 64px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2.5rem;
-  padding-top: 1rem;
+  gap: 2.25rem;
+  padding-top: 0;
 }
 
 .hero-top-grid {
@@ -331,9 +416,9 @@ body {
 
 .avatar-frame {
   position: relative;
-  width: 84px;
-  height: 84px;
-  border-radius: 20px;
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
   background: rgba(10, 16, 28, 0.55);
   border: 1.5px solid rgba(56, 242, 255, 0.55);
   box-shadow: 0 0 28px rgba(56, 242, 255, 0.2);
@@ -343,6 +428,13 @@ body {
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .avatar-frame {
+    width: 138px;
+    height: 138px;
+  }
 }
 
 .avatar-overlay {
@@ -468,7 +560,7 @@ body {
 .games-showcase-list {
   display: flex;
   flex-direction: column;
-  gap: 4.5rem;
+  gap: 3rem;
 }
 
 .game-space-row {
@@ -503,10 +595,24 @@ body {
   display: block;
 }
 
+.game-space-row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .game-thumbs-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.65rem;
   margin-top: 0.85rem;
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .game-thumb-btn {
+    width: 64px;
+    height: 40px;
+  }
 }
 
 .game-thumb-btn {
@@ -539,7 +645,7 @@ body {
 .models-reel-list {
   display: flex;
   flex-direction: column;
-  gap: 5rem;
+  gap: 3.25rem;
 }
 
 .model-space-entry {
@@ -814,11 +920,7 @@ body {
 }
 
 .cad-sprite-grid-bg {
-  background-color: rgba(4, 8, 16, 0.82);
-  background-image:
-    linear-gradient(rgba(56, 242, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 242, 255, 0.05) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background: transparent !important;
 }
 
 @keyframes cloudDriftSlow {
@@ -961,7 +1063,7 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
 }
 
 @media (min-width: 640px) { .skills-grid-4 { grid-template-columns: repeat(2, 1fr); } }
@@ -995,39 +1097,149 @@ body {
 
 .studio-toast {
   position: fixed;
-  bottom: 84px;
-  right: 24px;
-  z-index: 120;
-  padding: 0.75rem 1.25rem;
-  border-radius: 12px;
-  background: rgba(5, 9, 18, 0.96);
-  border: 1px solid rgba(56, 242, 255, 0.5);
-  color: var(--cyan);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
-  transform: translateY(20px);
+  top: var(--toast-y, 24px);
+  left: var(--toast-x, 50%);
+  z-index: 9998;
+  padding: 0.45rem 1.05rem;
+  border-radius: 10px;
+  background: #facc15 !important;
+  border: 3px solid #111827 !important;
+  color: #111827 !important;
+  font-family: var(--font-comic-display) !important;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 #e11d48 !important;
+  transform: translate(-50%, -115%) scale(0.86);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.14s ease;
 }
 
-.studio-toast.is-shown { transform: translateY(0); opacity: 1; }
+.studio-toast.is-shown {
+  transform: translate(-50%, -115%) scale(1);
+  opacity: 1;
+}
 
 .studio-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 110;
+  z-index: 9995;
   background: rgba(2, 4, 9, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 0.75rem;
 }
 
 .studio-lightbox.is-open { display: flex; }
+
+.studio-lightbox > div {
+  width: fit-content !important;
+  max-width: 95vw !important;
+  max-height: 94vh !important;
+  background: #050912 !important;
+}
+
+#lightbox-body {
+  background: #000000 !important;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  max-width: 95vw !important;
+  max-height: calc(94vh - 44px) !important;
+}
+
+#lightbox-body video,
+#lightbox-body img {
+  max-width: 95vw;
+  max-height: calc(94vh - 44px);
+  background: #000000;
+  display: block;
+}
+
+/* Custom Comic Video Controls Bar inside Expanded Lightbox */
+.comic-video-controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--val-cream);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.comic-vc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--val-gold);
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.comic-vc-btn:hover {
+  transform: translate(-1px, -1px);
+  background: var(--val-red);
+  color: #ffffff;
+}
+
+.comic-vc-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.comic-vc-seek {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  background: #fffdf8;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.comic-vc-seek-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--val-red), var(--val-gold));
+  border-right: 2px solid var(--ink);
+  pointer-events: none;
+}
+
+.comic-vc-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Media Content Protection */
+video,
+img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
 
 /* =============================================================================
    COMIC BOOK — VALENTINE'S EDITION THEME
@@ -1126,12 +1338,51 @@ body {
   font-family: var(--font-comic-display) !important;
   letter-spacing: 0.04em !important;
   color: var(--val-red) !important;
-  background: linear-gradient(180deg, #ff2e63 0%, #e11d48 65%, #be123c 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--val-red) !important;
   -webkit-text-stroke: 2.5px var(--ink);
-  filter: drop-shadow(5px 5px 0 var(--ink));
+  text-shadow: 5px 5px 0 var(--ink);
+  filter: none !important;
+}
+
+.name-key {
+  display: inline-block;
+  position: relative;
+  padding: 0 0.5px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center bottom;
+  cursor: default;
+}
+
+.name-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.hero-headline .name-key {
+  color: var(--val-red) !important;
+  -webkit-text-fill-color: var(--val-red) !important;
+  -webkit-text-stroke: 2.5px var(--ink);
+  text-shadow: 5px 5px 0 var(--ink);
+}
+
+.name-key:hover {
+  z-index: 3;
+}
+
+.name-key:nth-child(odd):hover {
+  transform: translateY(-9px) rotate(-3deg) scale(1.05);
+}
+
+.name-key:nth-child(even):hover {
+  transform: translateY(-6px) rotate(3deg) scale(1.05);
+}
+
+.slider-3d-heading {
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 .section-header {
@@ -1400,17 +1651,17 @@ body {
 
 /* 2D Sprite Cards — Comic Book Panel Cards */
 .sprite-card-2d {
-  background: var(--val-cream) !important;
-  border: 3px solid var(--ink) !important;
-  box-shadow: 5px 5px 0 var(--ink) !important;
-  border-radius: 14px !important;
-  padding: 0.65rem !important;
-  background-image: radial-gradient(rgba(225, 29, 72, 0.06) 1px, transparent 1px) !important;
-  background-size: 10px 10px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  padding: 0.4rem !important;
+  backdrop-filter: none !important;
 }
 
 .sprite-card-2d > div:first-child {
-  border: 2px solid var(--ink) !important;
+  background: transparent !important;
+  border: none !important;
   border-radius: 10px !important;
 }
 
@@ -1423,13 +1674,20 @@ body {
 }
 
 .sprite-card-2d:hover {
-  transform: translate(-2px, -3px) !important;
-  box-shadow: 7px 7px 0 var(--val-red) !important;
+  transform: translateY(-5px) scale(1.03) !important;
+  box-shadow: none !important;
 }
 
 .sprite-card-2d.is-selected {
-  border-color: var(--val-red) !important;
-  box-shadow: 6px 6px 0 var(--val-red) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.sprite-card-2d.is-selected > div:last-child {
+  text-decoration: underline;
+  text-decoration-color: var(--val-red);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 3px;
 }
 
 /* 3-Column Metrics Strip on Desktop (8.2 CGPA, Unity 3D, G-Forge) */
@@ -1626,7 +1884,16 @@ body {
 /* Comic Bullet Cursor & Click Aim Burst */
 @media (pointer: fine) {
   body.has-bullet-cursor,
-  body.has-bullet-cursor * {
+  body.has-bullet-cursor *,
+  body.has-bullet-cursor video::-webkit-media-controls,
+  body.has-bullet-cursor video::-webkit-media-controls-enclosure,
+  body.has-bullet-cursor video::-webkit-media-controls-panel,
+  body.has-bullet-cursor video::-webkit-media-controls-play-button,
+  body.has-bullet-cursor video::-webkit-media-controls-mute-button,
+  body.has-bullet-cursor video::-webkit-media-controls-timeline,
+  body.has-bullet-cursor video::-webkit-media-controls-volume-slider,
+  body.has-bullet-cursor video::-webkit-media-controls-overflow-button,
+  body.has-bullet-cursor video::-webkit-media-controls-fullscreen-button {
     cursor: none !important;
   }
 }
@@ -1740,7 +2007,83 @@ body {
   color: var(--ink) !important;
 }
 
-/* Game Thumb Buttons */
+/* Experience Timeline Comic Cards */
+.exp-timeline-item {
+  background: var(--val-cream) !important;
+  background-image: radial-gradient(rgba(225, 29, 72, 0.08) 1px, transparent 1px) !important;
+  background-size: 10px 10px !important;
+  border: 3px solid var(--ink) !important;
+  border-radius: 14px !important;
+  box-shadow: 6px 6px 0 var(--ink) !important;
+  padding: 1.25rem 1.35rem 1.25rem 1.75rem !important;
+}
+
+.exp-timeline-item .timeline-node,
+.floating-stat-item .timeline-node,
+.floating-skill-tile .timeline-node,
+.contact-comic-card .timeline-node {
+  left: 50% !important;
+  top: -9px !important;
+  transform: translateX(-50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 999px !important;
+  background: var(--val-red) !important;
+  border: 3px solid var(--ink) !important;
+  box-shadow: 0 2px 0 var(--ink) !important;
+  z-index: 4 !important;
+}
+
+.floating-stat-item,
+.floating-skill-tile,
+.contact-comic-card {
+  overflow: visible !important;
+}
+
+.contact-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .contact-split-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem;
+  }
+}
+
+.contact-comic-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.contact-comic-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-comic-display) !important;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--ink) !important;
+  text-shadow: 2.5px 2.5px 0 #fda4af;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.contact-comic-row svg,
+.contact-comic-row i {
+  color: var(--val-red) !important;
+  filter: drop-shadow(1.5px 1.5px 0 var(--ink));
+}
+
+.exp-timeline-item li {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+}
 .game-thumb-btn {
   border: 2.5px solid var(--ink) !important;
   box-shadow: 3px 3px 0 var(--ink) !important;
@@ -1750,4 +2093,314 @@ body {
 .game-thumb-btn:hover {
   border-color: var(--val-red) !important;
   box-shadow: 4px 4px 0 var(--val-red) !important;
+}
+
+/* Hide native scrollbar so bullet cursor stays active & custom comic train scrollbar takes over */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  position: relative;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Train Auto-Cruise Gear Lever (Borderless Directly at Top of Site) */
+.comic-train-gearbox {
+  position: absolute;
+  top: 18px;
+  right: 68px;
+  z-index: 9991;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.comic-train-gearbox:hover {
+  transform: scale(1.08);
+}
+
+.gearbox-svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.gearbox-lever {
+  transform-origin: 22px 30px;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.comic-train-gearbox-bottom {
+  top: auto;
+  bottom: 18px;
+}
+
+.comic-train-gearbox.is-active .gearbox-lever {
+  transform: rotate(40deg);
+}
+
+.comic-train-gearbox .gear-dot-off,
+.comic-train-gearbox .gear-dot-on {
+  transition: fill 0.2s ease;
+}
+
+.comic-train-gearbox.is-active .gear-dot-off {
+  fill: #facc15;
+}
+
+.comic-train-gearbox.is-active .gear-dot-on {
+  fill: #e11d48;
+}
+
+/* Left-Side Notebook Twin-Wire Spiral Binding (Matches Reference Image) */
+.comic-book-spiral {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  z-index: 40;
+  pointer-events: none;
+  display: none;
+  overflow: hidden;
+}
+
+@media (min-width: 1120px) {
+  .comic-book-spiral {
+    display: block;
+  }
+}
+
+.comic-spiral-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.comic-spiral-fill {
+  clip-path: inset(0 0 var(--spiral-clip, 100%) 0);
+}
+
+.comic-spiral-ring {
+  width: 34px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Custom Comic-Style Vertical Train Scrollbar */
+.comic-train-scrollbar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 96px;
+  z-index: 9990;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.comic-train-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 12px;
+  width: 28px;
+  pointer-events: auto;
+  touch-action: none;
+  /* Comic railway sleepers & dual ink rails extending seamlessly top-to-bottom */
+  background-image:
+    linear-gradient(to right, transparent 5px, var(--ink) 5px, var(--ink) 7.5px, transparent 7.5px, transparent 20.5px, var(--ink) 20.5px, var(--ink) 23px, transparent 23px),
+    repeating-linear-gradient(to bottom, var(--ink) 0px, var(--ink) 3px, transparent 3px, transparent 15px);
+  background-size: 100% 100%, 100% 15px;
+  opacity: 0.92;
+}
+
+.comic-train-thumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -22px;
+  width: 44px;
+  height: 1140px;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.comic-train-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes trainChug {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-1px); }
+  75% { transform: translateX(1px); }
+}
+
+.comic-train-thumb.is-moving .comic-train-svg {
+  animation: trainChug 0.16s linear infinite;
+}
+
+/* Visible Comic Smoke Puffs Rising Over the White & Red Smokestack Hole (cy=1086 -> 54px from bottom) */
+.comic-train-smoke {
+  position: absolute;
+  left: 50%;
+  bottom: 54px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 5;
+}
+
+.comic-train-thumb.is-moving .comic-train-smoke {
+  opacity: 1;
+}
+
+@keyframes comicSmokePuff {
+  0% {
+    opacity: 0.98;
+    transform: translate(0, 0) scale(0.4);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-16px, -32px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-28px, -64px) scale(1.42);
+  }
+}
+
+.smoke-puff {
+  position: absolute;
+  top: -7.5px;
+  left: -7.5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--val-cream);
+  border: 2.5px solid var(--ink);
+  will-change: transform, opacity;
+}
+
+.comic-train-thumb.is-moving .smoke-puff.p1 {
+  animation: comicSmokePuff 0.64s ease-out infinite;
+}
+
+.comic-train-thumb.is-moving .smoke-puff.p2 {
+  animation: comicSmokePuff 0.64s ease-out 0.16s infinite;
+}
+
+.comic-train-thumb.is-moving .smoke-puff.p3 {
+  animation: comicSmokePuff 0.64s ease-out 0.32s infinite;
+}
+
+.comic-train-thumb.is-moving .smoke-puff.p4 {
+  animation: comicSmokePuff 0.64s ease-out 0.48s infinite;
+}
+
+/* Moving Wind Speed-Lines Beside the Left Side of the Train */
+.comic-train-wind {
+  position: absolute;
+  left: -26px;
+  bottom: 14px;
+  width: 24px;
+  height: 180px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.comic-train-thumb.is-moving .comic-train-wind {
+  opacity: 1;
+}
+
+@keyframes trainWindRush {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scaleY(0.75);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-92px) scaleY(1.25);
+  }
+}
+
+.wind-streak {
+  position: absolute;
+  width: 3px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--val-red);
+  border: 1px solid var(--ink);
+  will-change: transform, opacity;
+}
+
+.wind-streak.w1 { left: 4px; bottom: 12px; }
+.wind-streak.w2 { left: 11px; bottom: 54px; height: 42px; background: var(--val-gold); }
+.wind-streak.w3 { left: 17px; bottom: 96px; height: 30px; }
+
+.comic-train-thumb.is-moving .wind-streak.w1 {
+  animation: trainWindRush 0.45s linear infinite;
+}
+
+.comic-train-thumb.is-moving .wind-streak.w2 {
+  animation: trainWindRush 0.45s linear 0.15s infinite;
+}
+
+.comic-train-thumb.is-moving .wind-streak.w3 {
+  animation: trainWindRush 0.45s linear 0.3s infinite;
+}
+
+@media (max-width: 639px) {
+  .space-main {
+    padding: 1.25rem 2.65rem 5.5rem 1rem;
+  }
+  .comic-train-gearbox {
+    right: 48px;
+    top: 12px;
+  }
+  .gearbox-svg {
+    width: 34px;
+    height: 34px;
+  }
+  .comic-train-scrollbar {
+    width: 72px;
+  }
+  .comic-train-track {
+    right: 4px;
+    width: 24px;
+  }
+  .comic-train-thumb {
+    width: 36px;
+    height: 940px;
+    margin-left: -18px;
+  }
 }

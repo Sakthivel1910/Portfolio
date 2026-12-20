@@ -5,8 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAKTHIVEL &bull; Unity Game Developer &amp; 3D Technical Artist</title>
-  <link rel="stylesheet" href="tailwind.css?v=74.0" />
-  <link rel="stylesheet" href="style.css?v=74.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cpattern id='d' width='8' height='8' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='3' cy='3' r='1.3' fill='%23fda4af'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='%23fffdf8' stroke='%23111827' stroke-width='4'/%3E%3Crect x='5' y='5' width='54' height='54' rx='14' fill='url(%23d)'/%3E%3Cpath d='M43 16 C35 12, 22 13, 21 22 C20 30, 42 30, 43 40 C44 49, 29 52, 19 47 L22 41 C30 45, 37 43, 36 39 C35 34, 15 34, 15 23 C15 12, 30 9, 45 12 Z' fill='%23111827' transform='translate(2.5,2.5)'/%3E%3Cpath d='M43 16 C35 12, 22 13, 21 22 C20 30, 42 30, 43 40 C44 49, 29 52, 19 47 L22 41 C30 45, 37 43, 36 39 C35 34, 15 34, 15 23 C15 12, 30 9, 45 12 Z' fill='%23e11d48' stroke='%23111827' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="tailwind.css?v=75.0" />
+  <link rel="stylesheet" href="style.css?v=94.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
@@ -101,7 +102,7 @@
           <div class="flex flex-wrap items-center gap-4">
             <div class="avatar-frame space-float" id="hero-avatar-frame" data-cursor="PHOTO" title="Click to upload profile photo">
               <div id="photo-empty-state" class="flex flex-col items-center justify-center text-center">
-                <i data-lucide="user" class="w-7 h-7 text-cyan-300"></i>
+                <i data-lucide="user" class="w-11 h-11 text-cyan-300"></i>
               </div>
               <img id="photo-img-element" src="" alt="Sakthivel Profile"
                 class="absolute inset-0 w-full h-full object-cover hidden" />
@@ -176,13 +177,10 @@
         <div>
           <div class="section-eyebrow">
             <i data-lucide="gamepad-2" class="w-4 h-4"></i>
-            <span>Unity &bull; C# Game Development &bull; Playable WebGL</span>
+            <span>Unity Games</span>
           </div>
           <h2 class="section-title">Featured Games &amp; Mechanics</h2>
         </div>
-        <p class="section-subtitle">
-          Playable Unity builds, 3D psychological horror prototypes, physics slicing, and mobile runners floating directly in open space.
-        </p>
       </div>
 
       <div id="games-showcase-list" class="games-showcase-list"></div>
@@ -196,13 +194,10 @@
         <div>
           <div class="section-eyebrow">
             <i data-lucide="cuboid" class="w-4 h-4"></i>
-            <span>Blender Cycles &bull; Hard-Surface &amp; Environments &bull; 2023 to 2024</span>
+            <span>Blender &bull; Hard-Surface Modeling &bull; 2023 to 2024</span>
           </div>
           <h2 class="section-title">3D Model Showcase</h2>
         </div>
-        <p class="section-subtitle">
-          11 complete 3D models &mdash; every detail render and showcase reel with hover wireframe preview.
-        </p>
       </div>
 
       <div id="models-reel-list" class="models-reel-list"></div>
@@ -226,7 +221,7 @@
 
       <!-- Centered Single-Viewport Showcase Slider -->
       <div id="slider-3d-showcase" class="slider-3d-shell reveal-block">
-        <div class="slider-3d-title-pill">Showcase Slider</div>
+        <h3 class="section-title slider-3d-heading">Showcase Slider</h3>
 
         <div id="slider-3d-stage" class="slider-3d-viewport space-float space-media-lift group" data-cursor="SLIDE">
           <img id="slider-3d-img" src="assets/blender/car_profile.png" alt="3D Model Showcase"
@@ -259,13 +254,10 @@
         <div>
           <div class="section-eyebrow">
             <i data-lucide="palette" class="w-4 h-4"></i>
-            <span>Adobe Photoshop 2D Art &amp; Environment Kit &bull; 32 Sprites</span>
+            <span>2D Art &amp; Environment &bull; 2023 to 2024</span>
           </div>
           <h2 class="section-title">2D Game Works &amp; Modular City Assets</h2>
         </div>
-        <p class="section-subtitle">
-          Auto-cycling sprite inspector paired with a live layered parallax street composite.
-        </p>
       </div>
 
       <div class="assets-2d-top reveal-block">
@@ -379,14 +371,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-white/10">
           <div class="font-mono text-xs text-cyan-300 font-bold flex items-center gap-2">
             <i data-lucide="grid" class="w-4 h-4"></i>
-            <span>ALL 32 PHOTOSHOP SPRITES IN PACK</span>
-          </div>
-          <div id="filter-2d-bar" class="filter-pill-bar">
-            <button type="button" data-cat-2d="all" class="btn-filter-2d filter-pill is-active">All (32)</button>
-            <button type="button" data-cat-2d="architecture" class="btn-filter-2d filter-pill">Buildings (8)</button>
-            <button type="button" data-cat-2d="vehicles" class="btn-filter-2d filter-pill">Vehicles (4)</button>
-            <button type="button" data-cat-2d="props" class="btn-filter-2d filter-pill">Street Props (9)</button>
-            <button type="button" data-cat-2d="env" class="btn-filter-2d filter-pill">Sky &amp; Nature (11)</button>
+            <span>All 2D Sprite Pack</span>
           </div>
         </div>
 
@@ -417,9 +402,9 @@
                 Celebration of Life Animation Studio &bull; Full Time
               </div>
               <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
-                <li>Created high-quality 3D animations for characters, environments, and game-ready props.</li>
+                <li>Created high-quality 3D animations for characters, environments, machineries, and game-ready props.</li>
                 <li>Worked with the production team to deliver animations matching creative vision and strict deadlines.</li>
-                <li>Used industry-standard tools (Blender) and workflows to ensure optimized render performance.</li>
+                <li>Utilized Blender workflows to ensure smooth, optimized render performance.</li>
               </ul>
             </div>
 
@@ -433,8 +418,8 @@
                 ZF Wind Power &bull; Internship
               </div>
               <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
-                <li>Developed an interactive Virtual Reality (VR) walkthrough for client presentations and training.</li>
-                <li>Digitally showcased ZF Wind Power facilities and product engineering in 6-DOF.</li>
+                <li>Built a virtual reality (VR) pre-construction walkthrough to preview how the facility looks before and after real-world construction.</li>
+                <li>Enabled teams to virtually inspect planned ZF Wind Power layouts and structures in 6-DOF before physical build.</li>
               </ul>
             </div>
           </div>
@@ -448,7 +433,8 @@
             </div>
             <h2 class="section-title mb-6">Leadership &amp; Education</h2>
 
-            <div class="floating-stat-item space-float space-media-lift mb-5">
+            <div class="floating-stat-item space-float space-media-lift mb-5 relative">
+              <span class="timeline-node"></span>
               <div class="flex items-center gap-2 text-cyan-300 font-bold text-sm mb-2">
                 <i data-lucide="users" class="w-4 h-4"></i>
                 <span>Founder &bull; G-Forge Developer Community</span>
@@ -462,7 +448,8 @@
               </div>
             </div>
 
-            <div class="floating-stat-item space-float-slow space-media-lift">
+            <div class="floating-stat-item space-float-slow space-media-lift relative">
+              <span class="timeline-node"></span>
               <div class="flex items-center justify-between gap-2 mb-1">
                 <h4 class="text-sm font-bold text-white">Bachelors of Computer Science &amp; Eng</h4>
                 <span class="font-mono text-xs font-bold text-cyan-300">8.2 CGPA</span>
@@ -473,9 +460,12 @@
             </div>
           </div>
 
-          <div class="pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
-            <span>G K Matric Higher Secondary School</span>
-            <span>2020 &ndash; 2021</span>
+          <div class="floating-stat-item space-float space-media-lift relative">
+            <span class="timeline-node"></span>
+            <div class="flex items-center justify-between gap-2 font-mono text-xs">
+              <span class="font-bold">G K Matric Higher Secondary School</span>
+              <span class="hud-pill">2020 &ndash; 2021</span>
+            </div>
           </div>
         </div>
       </div>
@@ -493,11 +483,11 @@
           </div>
           <h2 class="section-title">Game Development Capabilities</h2>
         </div>
-        <span class="font-mono text-xs text-slate-400">// Verified Technical Stack</span>
       </div>
 
       <div class="skills-grid-4 reveal-block">
-        <div class="floating-skill-tile space-float space-media-lift">
+        <div class="floating-skill-tile space-float space-media-lift relative">
+          <span class="timeline-node"></span>
           <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 mb-3">
             <i data-lucide="box" class="w-5 h-5"></i>
           </div>
@@ -507,7 +497,8 @@
           </p>
         </div>
 
-        <div class="floating-skill-tile space-float-slow space-media-lift">
+        <div class="floating-skill-tile space-float-slow space-media-lift relative">
+          <span class="timeline-node"></span>
           <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 mb-3">
             <i data-lucide="shapes" class="w-5 h-5"></i>
           </div>
@@ -517,7 +508,8 @@
           </p>
         </div>
 
-        <div class="floating-skill-tile space-float space-media-lift">
+        <div class="floating-skill-tile space-float space-media-lift relative">
+          <span class="timeline-node"></span>
           <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 mb-3">
             <i data-lucide="image" class="w-5 h-5"></i>
           </div>
@@ -527,66 +519,68 @@
           </p>
         </div>
 
-        <div class="floating-skill-tile space-float-slow space-media-lift">
+        <div class="floating-skill-tile space-float-slow space-media-lift relative">
+          <span class="timeline-node"></span>
           <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-300 mb-3">
             <i data-lucide="film" class="w-5 h-5"></i>
           </div>
           <h3 class="text-base font-bold text-white mb-1.5">3D Animation &amp; Performance</h3>
           <p class="text-xs text-slate-300 font-mono leading-relaxed">
-            Turntable &amp; gameplay animation, smooth mobile performance, and draw-call optimization.
+            3D &amp; gameplay animation, smooth mobile performance, and draw-call optimization.
           </p>
         </div>
       </div>
 
-      <div class="reveal-block">
-        <div class="contact-header-row">
-          <div>
-            <div class="hud-pill mb-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
-              <span>Open to Game Studios &bull; Full Time / Freelance</span>
-            </div>
-            <h2 class="section-title">Let&apos;s Build Extraordinary Games Together</h2>
+      <div class="reveal-block contact-split-grid">
+        <div class="space-y-4">
+          <div class="hud-pill mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
+            <span>Open to Game Studios &bull; Full Time / Freelance</span>
           </div>
+          <h2 class="section-title leading-tight">Let&apos;s Build Extraordinary Games Together</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+            Whether you need an energetic Unity Game Developer or 3D Artist, let&apos;s connect and build immersive player experiences.
+          </p>
 
-          <div class="font-mono text-xs text-slate-300 space-y-2">
-            <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-300"></i>Ariyalur, Tamil Nadu, India</div>
-            <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-cyan-300"></i>+91 93423 41328</div>
-            <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-cyan-300"></i>sakthivelramamoorthy3@gmail.com</div>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="mailto:sakthivelramamoorthy3@gmail.com" id="btn-cta-email" class="space-btn-primary" data-cursor="EMAIL">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Email</span>
+            </a>
+            <a href="https://www.linkedin.com/in/sakthivel-r-7b6408253" target="_blank" rel="noopener noreferrer"
+              class="space-btn-ghost" data-cursor="LINK">
+              <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn Profile</span>
+            </a>
+            <button id="btn-cta-copy" type="button" class="space-btn-ghost" data-cursor="COPY">
+              <i data-lucide="copy" class="w-4 h-4 text-cyan-300"></i>
+              <span>Copy Email</span>
+            </button>
           </div>
         </div>
 
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mb-7">
-          Whether you need an energetic Unity Game Developer or 3D Artist, let&apos;s connect and build immersive player experiences.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="mailto:sakthivelramamoorthy3@gmail.com" id="btn-cta-email" class="space-btn-primary" data-cursor="EMAIL">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Send Email</span>
-          </a>
-          <a href="https://www.linkedin.com/in/sakthivel-r-7b6408253" target="_blank" rel="noopener noreferrer"
-            class="space-btn-ghost" data-cursor="LINK">
-            <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-              <rect width="4" height="12" x="2" y="9" />
-              <circle cx="4" cy="4" r="2" />
-            </svg>
-            <span>LinkedIn Profile</span>
-          </a>
-          <button id="btn-cta-copy" type="button" class="space-btn-ghost" data-cursor="COPY">
-            <i data-lucide="copy" class="w-4 h-4 text-cyan-300"></i>
-            <span>Copy Email</span>
-          </button>
-          <a href="https://sakthisakthi9597.wixsite.com/sakthivel-portfolio" target="_blank"
-            rel="noopener noreferrer" class="space-btn-ghost" data-cursor="WIX">
-            <i data-lucide="external-link" class="w-4 h-4 text-cyan-300"></i>
-            <span>Wix 3D Archive</span>
-          </a>
+        <div class="contact-comic-details">
+          <div class="contact-comic-row">
+            <i data-lucide="map-pin" class="w-6 h-6 shrink-0"></i>
+            <span>Ariyalur, Tamil Nadu, India</span>
+          </div>
+          <div class="contact-comic-row">
+            <i data-lucide="phone" class="w-6 h-6 shrink-0"></i>
+            <span>+91 93423 41328</span>
+          </div>
+          <div class="contact-comic-row">
+            <i data-lucide="mail" class="w-6 h-6 shrink-0"></i>
+            <span>sakthivelramamoorthy3@gmail.com</span>
+          </div>
         </div>
       </div>
 
-      <footer class="mt-16 pt-6 border-t border-white/10 text-center font-mono text-xs text-slate-500">
+      <footer class="mt-14 pt-6 pb-2 border-t-2 border-[#111827]/20 text-center font-mono text-xs font-semibold text-[#111827]/75">
         <p>&copy; 2026 SAKTHIVEL &bull; Unity Game Developer &amp; 3D Technical Artist</p>
       </footer>
     </section>
@@ -633,23 +627,129 @@
 
   <!-- Centered Media Popup Modal -->
   <div id="media-lightbox" class="studio-lightbox">
-    <div class="relative w-full max-w-3xl rounded-2xl border border-cyan-400/55 bg-[#050912]/95 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-[#020409]">
-        <span id="lightbox-title" class="font-mono text-xs sm:text-sm text-cyan-300 font-bold truncate pr-4">Preview</span>
-        <button id="lightbox-close" type="button" class="space-btn-ghost py-1.5 px-3.5 text-xs">
-          <i data-lucide="x" class="w-4 h-4"></i>
+    <div class="relative w-[95vw] max-w-[1440px] max-h-[94vh] flex flex-col rounded-2xl border border-cyan-400/55 bg-[#050912]/95 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-3.5 py-1.5 border-b border-white/10 bg-[#020409] shrink-0">
+        <span id="lightbox-title" class="font-mono text-[11px] sm:text-xs text-cyan-300 font-bold truncate pr-3">Preview</span>
+        <button id="lightbox-close" type="button" class="space-btn-ghost py-1 px-2.5 text-[11px]">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
           <span>Exit</span>
         </button>
       </div>
-      <div id="lightbox-body" class="relative w-full aspect-video bg-black flex items-center justify-center"></div>
+      <div id="lightbox-body" class="relative w-full aspect-video max-h-[calc(94vh-42px)] bg-black flex items-center justify-center"></div>
     </div>
   </div>
 
   <div id="studio-toast" class="studio-toast">Copied to clipboard</div>
 
+  <!-- Train Auto-Cruise Gear Lever (Placed Directly at Top-Right of Site, No Box/Text) -->
+  <button id="comic-train-gearbox" type="button" class="comic-train-gearbox" aria-pressed="false" title="Toggle Auto-Scroll Train Gear">
+    <svg class="gearbox-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="22" width="32" height="16" rx="5" fill="#fffdf8" stroke="#111827" stroke-width="2.8"/>
+      <line x1="12" y1="30" x2="32" y2="30" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
+      <circle class="gear-dot-off" cx="14" cy="30" r="2.8" fill="#e11d48"/>
+      <circle class="gear-dot-on" cx="30" cy="30" r="2.8" fill="#facc15" stroke="#111827" stroke-width="1.5"/>
+      <g class="gearbox-lever">
+        <line x1="22" y1="30" x2="14" y2="11" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="14" cy="10" r="6" fill="#e11d48" stroke="#111827" stroke-width="2.6"/>
+        <circle cx="12.5" cy="8.5" r="1.8" fill="#ffffff"/>
+      </g>
+    </svg>
+  </button>
+
+  <!-- Left-Side Notebook Twin-Wire Spiral Binding (Fills Red as You Scroll Down) -->
+  <div id="comic-book-spiral" class="comic-book-spiral" aria-hidden="true">
+    <div id="comic-spiral-base" class="comic-spiral-layer"></div>
+    <div id="comic-spiral-fill" class="comic-spiral-layer comic-spiral-fill"></div>
+  </div>
+
+  <!-- Custom Comic Train Scrollbar (Uniform Block Compartments + Smoke + Wind) -->
+  <div id="comic-train-scrollbar" class="comic-train-scrollbar" aria-hidden="true">
+    <div id="comic-train-track" class="comic-train-track">
+      <div id="comic-train-thumb" class="comic-train-thumb">
+        <!-- Comic Smoke Puffs from Smokestack -->
+        <div class="comic-train-smoke" aria-hidden="true">
+          <span class="smoke-puff p1"></span>
+          <span class="smoke-puff p2"></span>
+          <span class="smoke-puff p3"></span>
+          <span class="smoke-puff p4"></span>
+        </div>
+        <!-- Moving Wind Streaks Beside Train -->
+        <div class="comic-train-wind" aria-hidden="true">
+          <span class="wind-streak w1"></span>
+          <span class="wind-streak w2"></span>
+          <span class="wind-streak w3"></span>
+        </div>
+        <svg class="comic-train-svg" viewBox="0 0 44 1140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Uniform Dark Block-Color Compartment (84px tall) -->
+            <g id="block-car">
+              <rect x="6" y="2" width="32" height="72" rx="6" fill="#111827" stroke="#111827" stroke-width="2.8"/>
+              <rect x="11" y="9" width="22" height="54" rx="3.5" fill="#334155" stroke="#fffdf8" stroke-width="2"/>
+              <circle cx="17" cy="21" r="4" fill="#111827"/><circle cx="27" cy="27" r="4" fill="#111827"/>
+              <circle cx="18" cy="39" r="4" fill="#111827"/><circle cx="26" cy="51" r="4" fill="#111827"/>
+              <rect x="9" y="65" width="26" height="6" rx="1.5" fill="#facc15" stroke="#111827" stroke-width="1.8"/>
+              <circle cx="4.5" cy="18" r="3.4" fill="#111827"/><circle cx="39.5" cy="18" r="3.4" fill="#111827"/>
+              <circle cx="4.5" cy="58" r="3.4" fill="#111827"/><circle cx="39.5" cy="58" r="3.4" fill="#111827"/>
+              <rect x="18" y="74" width="8" height="10" rx="2" fill="#111827"/>
+            </g>
+          </defs>
+
+          <!-- 12 Uniform Block Compartments -->
+          <use href="#block-car" y="0"/>
+          <use href="#block-car" y="84"/>
+          <use href="#block-car" y="168"/>
+          <use href="#block-car" y="252"/>
+          <use href="#block-car" y="336"/>
+          <use href="#block-car" y="420"/>
+          <use href="#block-car" y="504"/>
+          <use href="#block-car" y="588"/>
+          <use href="#block-car" y="672"/>
+          <use href="#block-car" y="756"/>
+          <use href="#block-car" y="840"/>
+          <use href="#block-car" y="924"/>
+
+          <!-- Bold Front Steam Locomotive (132px tall, y=1008..1140) -->
+          <!-- Cab -->
+          <rect x="4" y="1008" width="36" height="34" rx="6" fill="#e11d48" stroke="#111827" stroke-width="2.8"/>
+          <rect x="9" y="1015" width="26" height="13" rx="3" fill="#fffdf8" stroke="#111827" stroke-width="2.2"/>
+          <!-- Boiler cylinder -->
+          <rect x="7" y="1040" width="30" height="62" rx="10" fill="#111827" stroke="#111827" stroke-width="2.8"/>
+          <rect x="8" y="1047" width="28" height="7" rx="2" fill="#facc15" stroke="#111827" stroke-width="2"/>
+          <rect x="8" y="1064" width="28" height="7" rx="2" fill="#e11d48" stroke="#111827" stroke-width="2"/>
+          <!-- Smokestack & Steam Dome -->
+          <circle cx="22" cy="1086" r="7" fill="#e11d48" stroke="#fffdf8" stroke-width="2.2"/>
+          <circle cx="22" cy="1086" r="3.2" fill="#111827"/>
+          <!-- Headlight & Cowcatcher nose -->
+          <circle cx="22" cy="1102" r="4.2" fill="#facc15" stroke="#111827" stroke-width="2.2"/>
+          <path d="M8 1106 L36 1106 L28 1134 L16 1134 Z" fill="#facc15" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+          <line x1="22" y1="1106" x2="22" y2="1134" stroke="#111827" stroke-width="2.2"/>
+          <!-- Engine drive wheels -->
+          <circle cx="4" cy="1024" r="4" fill="#111827"/><circle cx="40" cy="1024" r="4" fill="#111827"/>
+          <circle cx="4.5" cy="1056" r="4" fill="#111827"/><circle cx="39.5" cy="1056" r="4" fill="#111827"/>
+          <circle cx="4.5" cy="1086" r="4" fill="#111827"/><circle cx="39.5" cy="1086" r="4" fill="#111827"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Train Reverse Gear Lever (Scrolls Train Back Up) -->
+  <button id="comic-train-gearbox-bottom" type="button" class="comic-train-gearbox comic-train-gearbox-bottom" aria-pressed="false" title="Reverse Train Back to Top">
+    <svg class="gearbox-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="22" width="32" height="16" rx="5" fill="#fffdf8" stroke="#111827" stroke-width="2.8"/>
+      <line x1="12" y1="30" x2="32" y2="30" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>
+      <circle class="gear-dot-off" cx="14" cy="30" r="2.8" fill="#e11d48"/>
+      <circle class="gear-dot-on" cx="30" cy="30" r="2.8" fill="#facc15" stroke="#111827" stroke-width="1.5"/>
+      <g class="gearbox-lever">
+        <line x1="22" y1="30" x2="14" y2="11" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="14" cy="10" r="6" fill="#e11d48" stroke="#111827" stroke-width="2.6"/>
+        <circle cx="12.5" cy="8.5" r="1.8" fill="#ffffff"/>
+      </g>
+    </svg>
+  </button>
+
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/lucide.min.js"></script>
-  <script src="script.js?v=74.0"></script>
+  <script src="script.js?v=94.0"></script>
 </body>
 
 </html>

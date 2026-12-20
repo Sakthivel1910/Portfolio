@@ -12,6 +12,7 @@ const GAMES_DATA = [
   {
     id: 1,
     num: "GAME 01",
+    year: "2026",
     title: "Last Light",
     spec1: "Unity 6 • C# Scripting",
     spec2: "First-Person Psychological Horror • Play Store Release",
@@ -24,6 +25,7 @@ const GAMES_DATA = [
   {
     id: 2,
     num: "GAME 02",
+    year: "2024",
     title: "Rush Runner",
     spec1: "Unity 2D • C# Scripting",
     spec2: "Mobile Endless Runner",
@@ -39,6 +41,7 @@ const GAMES_DATA = [
   {
     id: 3,
     num: "GAME 03",
+    year: "2023",
     title: "Crazy Ball",
     spec1: "Unity 3D • C# Scripting",
     spec2: "Isometric Action Survival • Includes Slicer Mode",
@@ -63,20 +66,20 @@ const MODELS_DATA = [
   {
     id: 1,
     num: "MODEL 01",
-    engine: "Cycles Engine • Community 3D Turntable • 60 FPS",
+    engine: "Cycles Engine • Community 3D Showcase",
     title: "G-Forge Developer Community 3D Emblem",
     period: "2023 to 2024",
-    category: "Sculpted Hard-Surface",
+    category: "Hard-Surface Modeling",
     imgSub: "Metallic Emblems & Core Emblem PBR",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/gforge_logo_video.mp4",
     image: "assets/blender/gforge_logo_profile.png",
-    desc: "Sculpted 3D identity and emblem modeled for the G-Forge Developer Community, featuring metallic bevels, brand geometry, and studio lighting presentation."
+    desc: "Hard-surface 3D identity and emblem modeled for the G-Forge Developer Community, featuring metallic bevels, brand geometry, and studio lighting presentation."
   },
   {
     id: 2,
     num: "MODEL 02",
-    engine: "Cycles Engine • Turntable Reel • 60 FPS",
+    engine: "Cycles Engine • Studio Showcase",
     title: "Office Stapler 3D",
     period: "2023 to 2024",
     category: "Hard-Surface Modeling",
@@ -85,12 +88,12 @@ const MODELS_DATA = [
     video: "assets/blender/stapler_turntable.mp4",
     wireVideo: "assets/blender/Stabler_Wire0001-0400.mp4",
     image: "assets/blender/stapler_profile.png",
-    desc: "High-precision hard-surface 3D stapler model with realistic spring mechanism, metallic inner channel, and studio turntable presentation."
+    desc: "High-precision hard-surface 3D stapler model with realistic spring mechanism, metallic inner channel, and studio presentation."
   },
   {
     id: 3,
     num: "MODEL 03",
-    engine: "Cycles Engine • Studio Turntable • 60 FPS",
+    engine: "Cycles Engine • Studio Showcase",
     title: "Precision Ballpoint Pen 3D",
     period: "2023 to 2024",
     category: "Sub-D Metallic Shader",
@@ -98,12 +101,12 @@ const MODELS_DATA = [
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/pen_turntable.mp4",
     image: "assets/blender/pen_profile.png",
-    desc: "Sub-division metallic ballpoint pen model featuring knurled grip detailing, realistic brushed metal shaders, and 360° turntable presentation."
+    desc: "Sub-division metallic ballpoint pen model featuring knurled grip detailing, realistic brushed metal shaders, and 360° presentation."
   },
   {
     id: 4,
     num: "MODEL 04",
-    engine: "Cycles Engine • Architectural Reel • 60 FPS",
+    engine: "Cycles Engine • Architectural Showcase",
     title: "Zudio Commercial Retail Store 3D",
     period: "2023 to 2024",
     category: "Interior & Exterior Layout",
@@ -117,7 +120,7 @@ const MODELS_DATA = [
   {
     id: 5,
     num: "MODEL 05",
-    engine: "Cycles Engine • Turntable Animation • 60 FPS",
+    engine: "Cycles Engine • Studio Animation",
     title: "Realistic Studio Camera",
     period: "2023 to 2024",
     category: "Sub-D Hard-Surface",
@@ -126,12 +129,12 @@ const MODELS_DATA = [
     video: "assets/blender/camera_turntable.mp4",
     wireVideo: "assets/blender/camera_turntable_Wire0001-0320.mp4",
     image: "assets/blender/camera_profile.png",
-    desc: "Photorealistic sub-division hard-surface 3D camera modeling with optical glass refraction shaders, studio 3-point lighting, and 360° Cycles turntable animation."
+    desc: "Photorealistic sub-division hard-surface 3D camera modeling with optical glass refraction shaders, studio 3-point lighting, and 360° Cycles animation."
   },
   {
     id: 6,
     num: "MODEL 06",
-    engine: "Cycles Engine • Product CAD Turntable • 60 FPS",
+    engine: "Cycles Engine • Product CAD Showcase",
     title: "9V HW Battery 3D Model",
     period: "2023 to 2024",
     category: "PBR Material Textures",
@@ -145,7 +148,7 @@ const MODELS_DATA = [
   {
     id: 7,
     num: "MODEL 07",
-    engine: "Cycles Engine • Product Turntable • 60 FPS",
+    engine: "Cycles Engine • Product Showcase",
     title: "Liquid Hand Wash Dispenser",
     period: "2023 to 2024",
     category: "Translucent Plastic BSDF",
@@ -154,12 +157,12 @@ const MODELS_DATA = [
     video: "assets/blender/handwash_video.mp4",
     wireVideo: "assets/blender/HandWash_Wire0001-0250.mp4",
     image: "assets/blender/handwash_image.png",
-    desc: "Realistic 3D Hand Wash pump dispenser model with translucent liquid plastic shading, dispenser nozzle detailing, and smooth product visualization turntable."
+    desc: "Realistic 3D Hand Wash pump dispenser model with translucent liquid plastic shading, dispenser nozzle detailing, and smooth product visualization."
   },
   {
     id: 8,
     num: "MODEL 08",
-    engine: "Cycles Engine • Jewelry Turntable Reel • 60 FPS",
+    engine: "Eevee Engine • Jewelry Showcase",
     title: "Gold Pendant & Chain",
     period: "2023 to 2024",
     category: "High-IOR Gold Shader",
@@ -168,12 +171,12 @@ const MODELS_DATA = [
     video: "assets/blender/gold_chain_turntable.mp4",
     wireVideo: "assets/blender/Chain_Wire0001-0250.mp4",
     image: "assets/blender/gold_chain_profile.png",
-    desc: "Intricate 3D gold pendant and faceted necklace chain model with high-specular metallic reflections, micro-surface engraving, and 360° turntable presentation."
+    desc: "Intricate 3D gold pendant and faceted necklace chain model with high-specular metallic reflections, micro-surface engraving, and 360° presentation."
   },
   {
     id: 9,
     num: "MODEL 09",
-    engine: "Cycles Engine • Industrial Rig Turntable • 60 FPS",
+    engine: "Cycles Engine • Industrial Rig Showcase",
     title: "Mechanical Gear & Rig Assembly",
     period: "2023 to 2024",
     category: "Precision Industrial Rig",
@@ -187,7 +190,7 @@ const MODELS_DATA = [
   {
     id: 10,
     num: "MODEL 10",
-    engine: "Cycles Engine • Cinematic Flythrough • 60 FPS",
+    engine: "Cycles Engine • Cinematic Flythrough",
     title: "Night Architecture & Volumetric Lighting",
     period: "2023 to 2024",
     category: "Atmospheric Lighting",
@@ -201,15 +204,15 @@ const MODELS_DATA = [
   {
     id: 11,
     num: "MODEL 11",
-    engine: "Cycles Engine • 360° Interior Turntable • 60 FPS",
-    title: "Isometric Low-Poly 3D Bedroom",
+    engine: "Cycles Engine • 360° Interior Showcase",
+    title: "Realistic 3D Hostel Room",
     period: "2023 to 2024",
     category: "Cozy Ambient Lighting",
     imgSub: "Custom Props & Warm Palette",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/room_turntable.mp4",
     image: "assets/blender/room_profile.png?v=2",
-    desc: "Isometric low-poly 3D bedroom interior featuring custom furniture modeling, ambient warm lighting, props, and detailed 360° turntable presentation."
+    desc: "Realistic 3D hostel room interior featuring custom furniture modeling, ambient warm lighting, props, and detailed 360° presentation. (Bonus quirk: a tiny bit of render noise snuck into the final pass—consider it extra cozy hostel grain!)"
   }
 ];
 
@@ -221,10 +224,10 @@ const IMAGE_ONLY_MODELS_DATA = [
   { id: "repellent", title: "Mosquito Repellent", period: "2023 to 2024", image: "assets/blender/repellent_profile.png", topologyImage: null },
   { id: "watercan", title: "Water Can", period: "2023 to 2024", image: "assets/blender/water_can_profile.png", topologyImage: "assets/blender/water_can_profile_Wire0001.png" },
   { id: "idcard", title: "Student ID Card", period: "2023 to 2024", image: "assets/blender/id_card_profile.png", topologyImage: "assets/blender/id_card_profile_Wire0001.png" },
-  { id: "gear", title: "Industrial Gear Component", period: "2023 to 2024", image: "assets/blender/gear_component.png", topologyImage: "assets/blender/gear_component_Wire0001.png" },
+  { id: "gear", title: "Industrial Gear Component", period: "2023 to 2024", image: "assets/blender/gear_component.png", topologyImage: null },
   { id: "weapon", title: "Tactical Combat Weapon", period: "2023 to 2024", image: "assets/blender/gun_profile.png", topologyImage: null },
-  { id: "espresso", title: "Espresso Coffee Maker", period: "Upcoming", isPlaceholder: true, topologyImage: null },
-  { id: "clock", title: "Analog Desk Clock", period: "Upcoming", isPlaceholder: true, topologyImage: null }
+  { id: "espresso", title: "Espresso Coffee Maker", period: "2023 to 2024", image: "assets/blender/Espresso%20Coffee%20Maker.png", topologyImage: null },
+  { id: "clock", title: "Analog Desk Clock", period: "2023 to 2024", image: "assets/blender/Clock.png?v=2", topologyImage: null }
 ];
 
 // =============================================================================
@@ -542,13 +545,22 @@ function initSpaceUniverseCanvas() {
 // =============================================================================
 // 7. LIGHTBOX & TOAST UTILITIES
 // =============================================================================
-function showToast(msg) {
+function showToast(msg, durationMs = 2000, clientX = null, clientY = null) {
   const toast = document.getElementById('studio-toast');
   if (!toast) return;
+  if (typeof clientX === 'number' && typeof clientY === 'number') {
+    const cx = Math.min(window.innerWidth - 130, Math.max(115, clientX));
+    const cy = Math.min(window.innerHeight - 16, Math.max(46, clientY - 8));
+    toast.style.setProperty('--toast-x', `${Math.round(cx)}px`);
+    toast.style.setProperty('--toast-y', `${Math.round(cy)}px`);
+  } else {
+    toast.style.setProperty('--toast-x', '50%');
+    toast.style.setProperty('--toast-y', '58px');
+  }
   toast.textContent = msg;
   toast.classList.add('is-shown');
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => toast.classList.remove('is-shown'), 2400);
+  showToast._timer = setTimeout(() => toast.classList.remove('is-shown'), durationMs);
 }
 
 function attachSyncedWireframeHover(wrap, mainVid, wireVid, badge, scanBeam) {
@@ -641,11 +653,20 @@ function attachSyncedWireframeHover(wrap, mainVid, wireVid, badge, scanBeam) {
   });
 }
 
+function fitLightboxMedia(el, natW, natH) {
+  if (!el || !natW || !natH) return;
+  const maxW = window.innerWidth * 0.94;
+  const maxH = window.innerHeight * 0.92 - 44;
+  const scale = Math.min(maxW / natW, maxH / natH);
+  el.style.width = `${Math.round(natW * scale)}px`;
+  el.style.height = `${Math.round(natH * scale)}px`;
+}
+
 function openMediaLightbox({ src, wireSrc = null, sound = false, type = 'image', title = 'Preview' }) {
   const modal = document.getElementById('media-lightbox');
   const titleEl = document.getElementById('lightbox-title');
   const bodyEl = document.getElementById('lightbox-body');
-  if (!modal || !bodyEl) return;
+  if (!modal || !bodyEl || modal.classList.contains('is-open')) return;
   if (titleEl) titleEl.textContent = title;
   if (type === 'video') {
     const mutedAttr = sound ? '' : 'muted';
@@ -659,21 +680,118 @@ function openMediaLightbox({ src, wireSrc = null, sound = false, type = 'image',
          </span>`
       : '';
     bodyEl.innerHTML = `
-      <div id="lb-video-wrap" class="relative w-full h-full">
-        <video id="lb-main-vid" src="${src}" autoplay loop ${mutedAttr} controls controlsList="nofullscreen" disablePictureInPicture playsinline class="w-full h-full object-contain"></video>
+      <div id="lb-video-wrap" class="relative bg-black flex items-center justify-center">
+        <video id="lb-main-vid" src="${src}" autoplay loop ${mutedAttr} disablePictureInPicture disableRemotePlayback playsinline class="block"></video>
         ${wireHtml}
+        <div class="comic-video-controls" id="comic-video-controls">
+          <button type="button" id="comic-vc-play" class="comic-vc-btn" title="Play / Pause" aria-label="Play or Pause">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          <div id="comic-vc-seek" class="comic-vc-seek" title="Seek">
+            <div id="comic-vc-seek-fill" class="comic-vc-seek-fill"></div>
+          </div>
+          <span id="comic-vc-time" class="comic-vc-time">0:00 / 0:00</span>
+          <button type="button" id="comic-vc-mute" class="comic-vc-btn" title="Mute / Unmute" aria-label="Mute or Unmute">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+        </div>
       </div>`;
-    if (sound) {
-      const lbMain = document.getElementById('lb-main-vid');
-      if (lbMain) {
+    const lbMain = document.getElementById('lb-main-vid');
+    if (lbMain) {
+      // Initial 16:9 fallback while metadata loads, then snap to exact video ratio
+      fitLightboxMedia(lbMain, 16, 9);
+      lbMain.addEventListener('loadedmetadata', () => {
+        if (lbMain.videoWidth && lbMain.videoHeight) {
+          fitLightboxMedia(lbMain, lbMain.videoWidth, lbMain.videoHeight);
+        }
+      }, { once: true });
+      if (sound) {
         lbMain.muted = false;
         lbMain.volume = 1.0;
         lbMain.play().catch(() => {});
       }
+
+      // Wire custom comic video controls (keeps bullet cursor everywhere!)
+      const playBtn = document.getElementById('comic-vc-play');
+      const seekBar = document.getElementById('comic-vc-seek');
+      const seekFill = document.getElementById('comic-vc-seek-fill');
+      const timeEl = document.getElementById('comic-vc-time');
+      const muteBtn = document.getElementById('comic-vc-mute');
+
+      const fmtTime = (sec) => {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      };
+
+      const syncPlayIcon = () => {
+        if (!playBtn) return;
+        playBtn.innerHTML = lbMain.paused
+          ? '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+      };
+
+      const syncMuteIcon = () => {
+        if (!muteBtn) return;
+        muteBtn.innerHTML = lbMain.muted
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+      };
+
+      const syncTimeUI = () => {
+        const dur = lbMain.duration || 0;
+        const cur = lbMain.currentTime || 0;
+        if (seekFill) seekFill.style.width = dur > 0 ? `${Math.min(100, (cur / dur) * 100).toFixed(1)}%` : '0%';
+        if (timeEl) timeEl.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+      };
+
+      if (playBtn) {
+        playBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (lbMain.paused) lbMain.play().catch(() => {});
+          else lbMain.pause();
+          syncPlayIcon();
+        });
+      }
+      lbMain.addEventListener('play', syncPlayIcon);
+      lbMain.addEventListener('pause', syncPlayIcon);
+      lbMain.addEventListener('timeupdate', syncTimeUI);
+      lbMain.addEventListener('loadedmetadata', syncTimeUI);
+
+      if (seekBar) {
+        let seeking = false;
+        const seekAt = (clientX) => {
+          const r = seekBar.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (clientX - r.left) / Math.max(1, r.width)));
+          if (isFinite(lbMain.duration) && lbMain.duration > 0) {
+            lbMain.currentTime = ratio * lbMain.duration;
+            syncTimeUI();
+          }
+        };
+        seekBar.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          seeking = true;
+          seekAt(e.clientX);
+        });
+        window.addEventListener('pointermove', (e) => { if (seeking) seekAt(e.clientX); }, { passive: true });
+        window.addEventListener('pointerup', () => { seeking = false; }, { passive: true });
+      }
+
+      if (muteBtn) {
+        syncMuteIcon();
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          lbMain.muted = !lbMain.muted;
+          syncMuteIcon();
+        });
+      }
+
+      syncPlayIcon();
+      syncTimeUI();
     }
     if (wireSrc) {
       const lbWrap = document.getElementById('lb-video-wrap');
-      const lbMain = document.getElementById('lb-main-vid');
       const lbWire = document.getElementById('lb-wire-vid');
       const lbBadge = document.getElementById('lb-wire-badge');
       const lbBeam = document.getElementById('lb-scan-beam');
@@ -681,7 +799,13 @@ function openMediaLightbox({ src, wireSrc = null, sound = false, type = 'image',
       if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
     }
   } else {
-    bodyEl.innerHTML = `<img src="${src}" alt="${title}" class="w-full h-full object-contain" />`;
+    bodyEl.innerHTML = `<img id="lb-main-img" src="${src}" alt="${title}" class="block" />`;
+    const lbImg = document.getElementById('lb-main-img');
+    if (lbImg) {
+      const applyImgFit = () => fitLightboxMedia(lbImg, lbImg.naturalWidth, lbImg.naturalHeight);
+      if (lbImg.complete && lbImg.naturalWidth) applyImgFit();
+      else lbImg.addEventListener('load', applyImgFit, { once: true });
+    }
   }
   modal.classList.add('is-open');
 }
@@ -715,7 +839,7 @@ function bindLightboxControls() {
         wireSrc: vidTrigger.getAttribute('data-lightbox-wire') || null,
         sound: vidTrigger.getAttribute('data-lightbox-sound') === 'true',
         type: 'video',
-        title: vidTrigger.getAttribute('data-lightbox-title') || 'Turntable Reel'
+        title: vidTrigger.getAttribute('data-lightbox-title') || '3D Showcase Reel'
       });
       return;
     }
@@ -836,6 +960,7 @@ function renderGamesSection() {
           <div>
             <div class="flex flex-wrap items-center gap-2.5 mb-3">
               <span class="hud-pill">${game.num}</span>
+              ${game.year ? `<span class="hud-pill">${game.year}</span>` : ''}
               <span class="font-mono text-xs text-slate-400">${game.spec1}</span>
             </div>
             <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">${game.title}</h3>
@@ -894,7 +1019,7 @@ function renderModelsSection() {
     const hasWire = Boolean(m.wireVideo);
     const wireLayerHtml = m.wireVideo
       ? `<video id="m-wire-el-${m.id}" class="reel-viewport-wireframe pointer-events-none" src="${m.wireVideo}"
-           muted loop playsinline preload="auto"></video>
+           muted loop playsinline preload="metadata"></video>
          <div id="m-wire-beam-${m.id}" class="wire-scan-beam"></div>
          <span id="m-wire-badge-${m.id}" class="wireframe-hover-pill hud-pill">
            <i data-lucide="grid" class="w-3 h-3"></i>
@@ -930,7 +1055,7 @@ function renderModelsSection() {
             </div>
           </div>
 
-          <div id="m-vid-wrap-${m.id}" class="model-video-frame ${vidFloat} space-media-lift group" data-cursor="WATCH" data-lightbox-video="${m.video}" ${m.wireVideo ? `data-lightbox-wire="${m.wireVideo}"` : ''} data-lightbox-title="${m.title} — 60 FPS Reel" ${hasWire ? `data-wire-hover="${m.id}"` : ''}>
+          <div id="m-vid-wrap-${m.id}" class="model-video-frame ${vidFloat} space-media-lift group" data-cursor="WATCH" data-lightbox-video="${m.video}" ${m.wireVideo ? `data-lightbox-wire="${m.wireVideo}"` : ''} data-lightbox-title="${m.title} — Showcase Reel" ${hasWire ? `data-wire-hover="${m.id}"` : ''}>
             <video id="m-vid-el-${m.id}" class="reel-viewport-video" src="${m.video}" poster="${m.image}"
               muted loop playsinline preload="metadata"></video>
             ${wireLayerHtml}
@@ -1738,7 +1863,52 @@ function initCatDockMenu() {
   });
 }
 
+function spawnComicAimBurst(cx, cy) {
+  const burst = document.createElement('div');
+  burst.className = 'comic-aim-burst';
+  burst.style.left = `${cx}px`;
+  burst.style.top = `${cy}px`;
+  burst.innerHTML = `
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="15" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>
+      <circle cx="24" cy="24" r="6" fill="#facc15" stroke="#111827" stroke-width="2.2"/>
+      <line x1="24" y1="2" x2="24" y2="11" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+      <line x1="24" y1="37" x2="24" y2="46" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+      <line x1="2" y1="24" x2="11" y2="24" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+      <line x1="37" y1="24" x2="46" y2="24" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 440);
+}
+
 function initComicBulletCursor() {
+  // Show comic aim burst emote on touch (Android/mobile) and click (PC)
+  let lastTouchBurstAt = 0;
+  function triggerTouchBurst(cx, cy) {
+    const now = Date.now();
+    if (now - lastTouchBurstAt < 80) return;
+    lastTouchBurstAt = now;
+    spawnComicAimBurst(cx, cy);
+  }
+
+  window.addEventListener('touchstart', (e) => {
+    const t = e.touches && e.touches[0];
+    if (t) triggerTouchBurst(t.clientX, t.clientY);
+  }, { passive: true });
+
+  if (window.PointerEvent) {
+    window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') {
+        triggerTouchBurst(e.clientX, e.clientY);
+      }
+    }, { passive: true });
+  }
+
+  window.addEventListener('click', (e) => {
+    if (Date.now() - lastTouchBurstAt < 500) return;
+    spawnComicAimBurst(e.clientX, e.clientY);
+  }, { passive: true });
+
   const cursorEl = document.getElementById('comic-bullet-cursor');
   const trailCanvas = document.getElementById('comic-bullet-trail');
   if (!cursorEl) return;
@@ -1768,9 +1938,9 @@ function initComicBulletCursor() {
   const TAIL_OFF_Y = 21;
   let hasMoved = false;
 
-  window.addEventListener('mousemove', (e) => {
-    x = e.clientX;
-    y = e.clientY;
+  function updateBulletPos(cx, cy) {
+    x = cx;
+    y = cy;
     hasMoved = true;
     cursorEl.style.transform = `translate3d(${x - 5}px, ${y - 5}px, 0)`;
     if (!cursorEl.classList.contains('is-visible')) {
@@ -1784,12 +1954,26 @@ function initComicBulletCursor() {
       trailPts.push({ x: tx, y: ty, life: 1.0 });
       if (trailPts.length > 28) trailPts.shift();
     }
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    updateBulletPos(e.clientX, e.clientY);
   }, { passive: true });
 
+  if (window.PointerEvent) {
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'touch') {
+        updateBulletPos(e.clientX, e.clientY);
+      }
+    }, { passive: true });
+  }
+
+  let trailDirty = false;
   function tickTrail() {
-    if (ctx && cw > 0 && ch > 0) {
+    if (ctx && cw > 0 && ch > 0 && (trailPts.length > 0 || trailDirty)) {
       ctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
+      trailDirty = trailPts.length > 0;
 
       for (let i = trailPts.length - 1; i >= 0; i--) {
         trailPts[i].life -= 0.05;
@@ -1861,24 +2045,275 @@ function initComicBulletCursor() {
   window.addEventListener('mouseup', () => {
     cursorEl.classList.remove('is-clicking');
   }, { passive: true });
+}
 
-  window.addEventListener('click', (e) => {
-    const burst = document.createElement('div');
-    burst.className = 'comic-aim-burst';
-    burst.style.left = `${e.clientX}px`;
-    burst.style.top = `${e.clientY}px`;
-    burst.innerHTML = `
-      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="24" cy="24" r="15" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>
-        <circle cx="24" cy="24" r="6" fill="#facc15" stroke="#111827" stroke-width="2.2"/>
-        <line x1="24" y1="2" x2="24" y2="11" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-        <line x1="24" y1="37" x2="24" y2="46" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-        <line x1="2" y1="24" x2="11" y2="24" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-        <line x1="37" y1="24" x2="46" y2="24" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
-      </svg>`;
-    document.body.appendChild(burst);
-    setTimeout(() => burst.remove(), 440);
+function initComicTrainScrollbar() {
+  const bar = document.getElementById('comic-train-scrollbar');
+  const track = document.getElementById('comic-train-track');
+  const thumb = document.getElementById('comic-train-thumb');
+  const gearbox = document.getElementById('comic-train-gearbox');
+  const gearboxBottom = document.getElementById('comic-train-gearbox-bottom');
+  const spiralBase = document.getElementById('comic-spiral-base');
+  const spiralFill = document.getElementById('comic-spiral-fill');
+  if (!bar || !track || !thumb) return;
+
+  // Populate Left-Side Twin-Wire Notebook Spiral (Base Metallic + Red Scroll-Fill Overlay)
+  if (spiralBase && !spiralBase.children.length) {
+    const ringCount = 26;
+    const makeTwinRings = (wireColor) => Array.from({ length: ringCount }, () => `
+      <svg class="comic-spiral-ring" viewBox="0 0 34 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="23" y="5" width="6.5" height="12" rx="2.5" fill="#111827"/>
+        <path d="M1 8.5 C7 5.5, 19 5.5, 25.5 8.5" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M1 8.5 C7 5.5, 19 5.5, 25.5 8.5" stroke="${wireColor}" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M1 14 C7 11, 19 11, 25.5 14" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M1 14 C7 11, 19 11, 25.5 14" stroke="${wireColor}" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>`).join('');
+    spiralBase.innerHTML = makeTwinRings('#ffffff');
+    if (spiralFill) spiralFill.innerHTML = makeTwinRings('#e11d48');
+  }
+
+  let isDragging = false;
+  let dragStartClientY = 0;
+  let dragStartThumbY = 0;
+  let currentThumbY = 0;
+  let moveTimer = null;
+  let rafScheduled = false;
+
+  // Auto-cruise gear state (0 = off, 1 = forward/down, -1 = reverse/up)
+  let cruiseDir = 0;
+  let cruiseRaf = 0;
+  let lastCruiseTime = 0;
+  let cruiseY = 0;
+
+  let trackH = window.innerHeight;
+  let thumbH = thumb.offsetHeight || 1140;
+  let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+  function measure() {
+    trackH = track.clientHeight || window.innerHeight;
+    thumbH = thumb.offsetHeight || 1140;
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function getRange() {
+    const startY = -(thumbH - 122);
+    const endY = trackH - thumbH;
+    return { startY, endY, span: Math.max(1, endY - startY) };
+  }
+
+  function setGearState(dir) {
+    cruiseDir = dir;
+    if (gearbox) {
+      const fwd = dir === 1;
+      gearbox.classList.toggle('is-active', fwd);
+      gearbox.setAttribute('aria-pressed', fwd ? 'true' : 'false');
+    }
+    if (gearboxBottom) {
+      const rev = dir === -1;
+      gearboxBottom.classList.toggle('is-active', rev);
+      gearboxBottom.setAttribute('aria-pressed', rev ? 'true' : 'false');
+    }
+    if (cruiseRaf) {
+      cancelAnimationFrame(cruiseRaf);
+      cruiseRaf = 0;
+    }
+    if (dir !== 0) {
+      measure();
+      cruiseY = window.scrollY;
+      thumb.classList.add('is-moving');
+      lastCruiseTime = performance.now();
+      const stepCruise = (now) => {
+        if (cruiseDir === 0) return;
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastCruiseTime) / 1000));
+        lastCruiseTime = now;
+        cruiseY = Math.min(maxScroll, Math.max(0, cruiseY + cruiseDir * 165 * dt));
+        window.scrollTo(0, cruiseY);
+        syncTrainPosition();
+        if ((cruiseDir === 1 && cruiseY >= maxScroll - 1) || (cruiseDir === -1 && cruiseY <= 1)) {
+          setGearState(0);
+          thumb.classList.remove('is-moving');
+          return;
+        }
+        cruiseRaf = requestAnimationFrame(stepCruise);
+      };
+      cruiseRaf = requestAnimationFrame(stepCruise);
+    } else {
+      if (!isDragging) thumb.classList.remove('is-moving');
+    }
+  }
+
+  if (gearbox) {
+    gearbox.addEventListener('click', (e) => {
+      e.stopPropagation();
+      measure();
+      if (cruiseDir !== 1 && window.scrollY >= maxScroll - 2) {
+        window.scrollTo(0, 0);
+      }
+      setGearState(cruiseDir === 1 ? 0 : 1);
+    });
+  }
+
+  if (gearboxBottom) {
+    gearboxBottom.addEventListener('click', (e) => {
+      e.stopPropagation();
+      measure();
+      if (cruiseDir !== -1 && window.scrollY <= 2) {
+        window.scrollTo(0, maxScroll);
+      }
+      setGearState(cruiseDir === -1 ? 0 : -1);
+    });
+  }
+
+  function triggerChug() {
+    if (!thumb.classList.contains('is-moving')) thumb.classList.add('is-moving');
+    clearTimeout(moveTimer);
+    moveTimer = setTimeout(() => {
+      if (!isDragging && cruiseDir === 0) thumb.classList.remove('is-moving');
+    }, 220);
+  }
+
+  function syncTrainPosition() {
+    rafScheduled = false;
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const { startY, span } = getRange();
+    currentThumbY = startY + ratio * span;
+    thumb.style.transform = `translate3d(0, ${currentThumbY.toFixed(1)}px, 0)`;
+    if (spiralFill) {
+      spiralFill.style.setProperty('--spiral-clip', `${((1 - ratio) * 100).toFixed(2)}%`);
+    }
+  }
+
+  function scheduleSync() {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    requestAnimationFrame(syncTrainPosition);
+  }
+
+  thumb.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (cruiseDir !== 0) setGearState(0);
+    measure();
+    isDragging = true;
+    dragStartClientY = e.clientY;
+    dragStartThumbY = currentThumbY;
+    thumb.classList.add('is-dragging', 'is-moving');
+  });
+
+  track.addEventListener('pointerdown', (e) => {
+    if (e.target === thumb || thumb.contains(e.target)) return;
+    e.preventDefault();
+    if (cruiseDir !== 0) setGearState(0);
+    measure();
+    isDragging = true;
+    const { startY, endY, span } = getRange();
+    const ratio = Math.min(1, Math.max(0, e.clientY / Math.max(1, trackH)));
+    const targetY = startY + ratio * span;
+    dragStartClientY = e.clientY;
+    dragStartThumbY = Math.min(endY, Math.max(startY, targetY));
+    thumb.classList.add('is-dragging', 'is-moving');
+    window.scrollTo({ top: ratio * maxScroll, behavior: 'instant' });
+    syncTrainPosition();
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const { startY, endY, span } = getRange();
+    const nextY = Math.min(endY, Math.max(startY, dragStartThumbY + (e.clientY - dragStartClientY)));
+    const ratio = (nextY - startY) / span;
+    window.scrollTo({ top: ratio * maxScroll, behavior: 'instant' });
+    scheduleSync();
+    triggerChug();
   }, { passive: true });
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+    thumb.classList.remove('is-dragging');
+    triggerChug();
+  }
+  window.addEventListener('pointerup', endDrag, { passive: true });
+  window.addEventListener('pointercancel', endDrag, { passive: true });
+
+  window.addEventListener('wheel', () => {
+    if (cruiseDir !== 0) setGearState(0);
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    scheduleSync();
+    triggerChug();
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    measure();
+    scheduleSync();
+  }, { passive: true });
+
+  window.addEventListener('load', () => {
+    measure();
+    scheduleSync();
+  }, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      measure();
+      scheduleSync();
+    }).observe(document.body);
+  }
+
+  measure();
+  syncTrainPosition();
+}
+
+function initNamePianoEffect() {
+  const targets = document.querySelectorAll('.hero-headline, .section-title');
+  targets.forEach((heading) => {
+    const text = (heading.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    heading.innerHTML = text
+      .split(' ')
+      .map((word) => {
+        const letters = word
+          .split('')
+          .map((ch) => `<span class="name-key">${ch}</span>`)
+          .join('');
+        return `<span style="display:inline-block;white-space:nowrap;">${letters}</span>`;
+      })
+      .join('<span class="name-space" aria-hidden="true"></span>');
+  });
+}
+
+function initFullscreenShortcut() {
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+
+    if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+  });
+}
+
+function initMediaContentProtection() {
+  const protectedSelector = 'video, img, #media-lightbox, .model-reel-frame, .model-detail-frame, .game-media-stage, .slider-3d-viewport, #inspector-2d-stage, #diorama-2d-stage, #img-models-grid, .sprite-card-2d';
+  document.addEventListener('contextmenu', (e) => {
+    if (e.target && e.target.closest && e.target.closest(protectedSelector)) {
+      e.preventDefault();
+      showToast('Content is protected', 500, e.clientX, e.clientY);
+    }
+  });
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && (e.target.tagName === 'VIDEO' || e.target.tagName === 'IMG')) {
+      e.preventDefault();
+    }
+  });
 }
 
 // =============================================================================
@@ -1888,6 +2323,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initDynamicComicBackdrop();
   initCatDockMenu();
   initComicBulletCursor();
+  initComicTrainScrollbar();
+  initNamePianoEffect();
+  initFullscreenShortcut();
+  initMediaContentProtection();
   initHeroAndContact();
   renderGamesSection();
   renderModelsSection();
