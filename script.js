@@ -858,39 +858,6 @@ function bindLightboxControls() {
 // 8. HERO AVATAR & CONTACT COPY
 // =============================================================================
 function initHeroAndContact() {
-  const fileInput = document.getElementById('photo-file-input');
-  const photoImg = document.getElementById('photo-img-element');
-  const photoEmpty = document.getElementById('photo-empty-state');
-
-  function applySavedPhoto(dataUrl) {
-    if (!photoImg || !dataUrl) return;
-    photoImg.src = dataUrl;
-    photoImg.classList.remove('hidden');
-    if (photoEmpty) photoEmpty.classList.add('hidden');
-  }
-
-  try {
-    const stored = localStorage.getItem('sakthivel_avatar_dataurl');
-    if (stored) applySavedPhoto(stored);
-  } catch (e) {}
-
-  if (fileInput) {
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const res = ev.target && ev.target.result;
-        if (typeof res === 'string') {
-          applySavedPhoto(res);
-          try { localStorage.setItem('sakthivel_avatar_dataurl', res); } catch (err) {}
-          showToast('Profile photo updated');
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
   const copyBtn = document.getElementById('btn-cta-copy');
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
@@ -928,7 +895,7 @@ function renderGamesSection() {
          </div>`
       : `<div>
            <div class="game-media-stage ${floatCls} space-media-lift cursor-pointer" data-cursor="EXPAND" data-game-stage="${game.id}" data-lightbox-img="${game.screens[0]}" data-lightbox-title="${game.title}">
-             <img id="game-main-img-${game.id}" src="${game.screens[0]}" alt="${game.title}" loading="eager" decoding="sync" />
+             <img id="game-main-img-${game.id}" src="${game.screens[0]}" alt="${game.title}" loading="lazy" decoding="async" />
              <span class="absolute top-3 left-3 hud-pill">Gameplay</span>
              <span class="absolute bottom-3 right-3 hud-pill"><i data-lucide="maximize-2" class="w-3 h-3"></i>Expand</span>
            </div>
@@ -936,7 +903,7 @@ function renderGamesSection() {
              <div class="game-thumbs-row">
                ${game.screens.map((src, i) => `
                  <button type="button" class="game-thumb-btn ${i === 0 ? 'is-active' : ''}" data-game-thumb="${game.id}" data-src="${src}" title="View screenshot ${i + 1}">
-                   <img src="${src}" alt="${game.title} screen ${i + 1}" loading="eager" />
+                   <img src="${src}" alt="${game.title} screen ${i + 1}" loading="lazy" decoding="async" />
                  </button>`).join('')}
              </div>` : ''}
          </div>`;
@@ -1044,7 +1011,7 @@ function renderModelsSection() {
         <div class="model-space-grid">
           <div class="flex flex-col gap-3.5">
             <div class="model-detail-frame ${imgFloat} space-media-lift" data-cursor="ZOOM" data-lightbox-img="${m.image}" data-lightbox-title="${m.title} — Detail View">
-              <img id="m-img-el-${m.id}" src="${m.image}" alt="${m.title}" loading="eager" decoding="sync" />
+              <img id="m-img-el-${m.id}" src="${m.image}" alt="${m.title}" loading="lazy" decoding="async" />
               <span class="absolute top-3 left-3 hud-pill">Detail View</span>
               <span class="absolute bottom-3 left-3 right-3 px-2.5 py-1 rounded-lg bg-[#020409]/85 border border-cyan-400/25 font-mono text-[10px] text-cyan-200 truncate">
                 ${m.imgSub}
@@ -1122,7 +1089,7 @@ function populateImageModelsGrid() {
   grid.innerHTML = IMAGE_ONLY_MODELS_DATA.map((item, idx) => {
     const floatCls = idx % 2 === 0 ? 'space-float' : 'space-float-slow';
     const topoOverlay = item.topologyImage
-      ? `<img src="${item.topologyImage}" alt="${item.title} Topology" loading="eager" decoding="sync"
+      ? `<img src="${item.topologyImage}" alt="${item.title} Topology" loading="lazy" decoding="async"
            class="topology-overlay absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none z-10" />
          <span class="absolute top-3 right-3 hud-pill z-20">Hover: Topology View</span>`
       : '';
@@ -1132,7 +1099,7 @@ function populateImageModelsGrid() {
            <i data-lucide="clock" class="w-8 h-8 text-cyan-300 mb-2"></i>
            <span class="font-mono text-xs text-cyan-300 uppercase tracking-wider">[Reserved Render Slot]</span>
          </div>`
-      : `<img src="${item.image}" alt="${item.title}" loading="eager" decoding="sync" class="primary-render" />
+      : `<img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" class="primary-render" />
          ${topoOverlay}
          <span class="absolute bottom-3 right-3 hud-pill opacity-0 group-hover:opacity-100 transition-opacity z-20">
            <i data-lucide="maximize-2" class="w-3 h-3"></i>
@@ -1548,11 +1515,12 @@ function initDynamicComicBackdrop() {
   if (!ctx) return;
 
   let w = 0, h = 0, dpr = 1;
+  const isMobileBg = window.innerWidth < 768;
   const pointer = { nx: 0, ny: 0, sx: 0, sy: 0 };
 
   // Borderless Valentine hearts, comic stars, flat joysticks & scopes (zero boxes/outlines)
   const kinds = ['heart', 'star', 'heart', 'joystick', 'star', 'scope'];
-  const items = Array.from({ length: 30 }, (_, i) => {
+  const items = Array.from({ length: isMobileBg ? 14 : 30 }, (_, i) => {
     const kind = kinds[i % kinds.length];
     return {
       kind,
@@ -1590,7 +1558,7 @@ function initDynamicComicBackdrop() {
   ];
 
   function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = window.innerWidth < 768 ? 1 : Math.min(2, window.devicePixelRatio || 1);
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = Math.round(w * dpr);
@@ -1707,7 +1675,13 @@ function initDynamicComicBackdrop() {
     ctx.restore();
   }
 
-  function tick() {
+  let lastBgDraw = 0;
+  function tick(now) {
+    if (isMobileBg && now && (now - lastBgDraw < 33)) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    lastBgDraw = now || 0;
     if (!document.hidden && w > 0 && h > 0) {
       frame++;
       pointer.sx += (pointer.nx - pointer.sx) * 0.06;
@@ -2129,7 +2103,7 @@ function initComicTrainScrollbar() {
         const dt = Math.min(0.05, Math.max(0.001, (now - lastCruiseTime) / 1000));
         lastCruiseTime = now;
         cruiseY = Math.min(maxScroll, Math.max(0, cruiseY + cruiseDir * 165 * dt));
-        window.scrollTo(0, Math.round(cruiseY));
+        window.scrollTo({ top: Math.round(cruiseY), behavior: 'instant' });
         syncTrainPosition();
         if ((cruiseDir === 1 && cruiseY >= maxScroll - 1) || (cruiseDir === -1 && cruiseY <= 1)) {
           setGearState(0);
@@ -2149,7 +2123,7 @@ function initComicTrainScrollbar() {
       e.stopPropagation();
       measure();
       if (cruiseDir !== 1 && window.scrollY >= maxScroll - 2) {
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
       setGearState(cruiseDir === 1 ? 0 : 1);
     });
@@ -2160,7 +2134,7 @@ function initComicTrainScrollbar() {
       e.stopPropagation();
       measure();
       if (cruiseDir !== -1 && window.scrollY <= 2) {
-        window.scrollTo(0, maxScroll);
+        window.scrollTo({ top: maxScroll, behavior: 'instant' });
       }
       setGearState(cruiseDir === -1 ? 0 : -1);
     });

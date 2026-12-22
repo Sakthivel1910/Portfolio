@@ -427,7 +427,6 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  cursor: pointer;
 }
 
 @media (min-width: 640px) {
@@ -606,6 +605,52 @@ body {
   gap: 0.65rem;
   margin-top: 0.85rem;
   max-width: 100%;
+}
+
+/* Mobile Performance & Instant Tap Optimizations */
+a,
+button,
+.comic-train-gearbox,
+.game-thumb-btn,
+.sprite-card-2d {
+  touch-action: manipulation;
+}
+
+@media (max-width: 767px) {
+  .section-block,
+  .model-space-entry,
+  .game-space-row {
+    content-visibility: auto;
+    contain-intrinsic-size: 480px;
+  }
+  .space-float,
+  .space-float-slow,
+  .text-float-item,
+  .hero-headline,
+  .section-title,
+  .section-header > div,
+  .section-header p,
+  .model-space-entry h3,
+  .model-space-entry p,
+  #games-section h3,
+  #games-section p,
+  #experience-section h3,
+  #experience-section p,
+  #skills-contact-section h2,
+  #skills-contact-section h3,
+  #skills-contact-section p,
+  .hero-open-space p,
+  .space-chip,
+  .space-btn-primary,
+  .space-btn-ghost {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .floating-pill-dock,
+  .studio-lightbox {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }
 
 @media (max-width: 639px) {
@@ -2379,6 +2424,52 @@ body::-webkit-scrollbar {
   animation: trainWindRush 0.45s linear 0.3s infinite;
 }
 
+/* Mobile Performance & Instant Tap Optimizations */
+a,
+button,
+.comic-train-gearbox,
+.game-thumb-btn,
+.sprite-card-2d {
+  touch-action: manipulation;
+}
+
+@media (max-width: 767px) {
+  .section-block,
+  .model-space-entry,
+  .game-space-row {
+    content-visibility: auto;
+    contain-intrinsic-size: 480px;
+  }
+  .space-float,
+  .space-float-slow,
+  .text-float-item,
+  .hero-headline,
+  .section-title,
+  .section-header > div,
+  .section-header p,
+  .model-space-entry h3,
+  .model-space-entry p,
+  #games-section h3,
+  #games-section p,
+  #experience-section h3,
+  #experience-section p,
+  #skills-contact-section h2,
+  #skills-contact-section h3,
+  #skills-contact-section p,
+  .hero-open-space p,
+  .space-chip,
+  .space-btn-primary,
+  .space-btn-ghost {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .floating-pill-dock,
+  .studio-lightbox {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
 @media (max-width: 639px) {
   .space-main {
     padding: 1.25rem 2.35rem 5.5rem 1.85rem;
@@ -2390,12 +2481,18 @@ body::-webkit-scrollbar {
   .floating-pill-dock {
     flex-wrap: wrap !important;
     justify-content: center !important;
-    width: calc(100vw - 12px) !important;
-    max-width: calc(100vw - 12px) !important;
-    padding: 0.55rem 0.5rem 8.2rem !important;
-    gap: 0.3rem !important;
-    border-radius: 16px 16px 0 0 !important;
-    transform: translate(-50%, 300px) !important;
+    bottom: 114px !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 360px !important;
+    padding: 0.55rem 0.6rem !important;
+    gap: 0.35rem !important;
+    border-radius: 16px !important;
+    border-bottom: 3px solid var(--ink) !important;
+    box-shadow: 5px 5px 0 var(--ink) !important;
+    transform: translate(-50%, calc(100% + 120px)) !important;
+  }
+  .floating-pill-dock.is-nav-open {
+    transform: translate(-50%, 0px) !important;
   }
   .floating-pill-dock .dock-brand,
   .floating-pill-dock .dock-sep {
