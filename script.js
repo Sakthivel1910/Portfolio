@@ -86,7 +86,6 @@ const MODELS_DATA = [
     imgSub: "Matte Plastic & Chrome Steel",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/stapler_turntable.mp4",
-    wireVideo: "assets/blender/Stabler_Wire0001-0400.mp4",
     image: "assets/blender/stapler_profile.png",
     desc: "High-precision hard-surface 3D stapler model with realistic spring mechanism, metallic inner channel, and studio presentation."
   },
@@ -113,7 +112,6 @@ const MODELS_DATA = [
     imgSub: "Retail Lighting & Storefront Design",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/new_zudio_turntable.mp4",
-    wireVideo: "assets/blender/Zudio_Wire0001-0160.mkv",
     image: "assets/blender/zudio_profile.png",
     desc: "Architectural and interior 3D modeling of a Zudio commercial retail store, showcasing apparel display fixtures, branded storefront signage, and realistic retail lighting."
   },
@@ -127,7 +125,6 @@ const MODELS_DATA = [
     imgSub: "Optical Glass BSDF • Studio Lighting",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/camera_turntable.mp4",
-    wireVideo: "assets/blender/camera_turntable_Wire0001-0320.mp4",
     image: "assets/blender/camera_profile.png",
     desc: "Photorealistic sub-division hard-surface 3D camera modeling with optical glass refraction shaders, studio 3-point lighting, and 360° Cycles animation."
   },
@@ -141,7 +138,6 @@ const MODELS_DATA = [
     imgSub: "Metallic Terminal Contacts & Wrap",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/product_hw_turntable.mp4",
-    wireVideo: "assets/blender/HW%20Battry_Wire0000-0400.mp4",
     image: "assets/blender/hw_battery_profile.png",
     desc: "Detailed 3D model of a standard 9V HW battery, featuring realistic metallic snap terminals, intricate casing graphics, and smooth PBR textures optimized for product renders."
   },
@@ -155,7 +151,6 @@ const MODELS_DATA = [
     imgSub: "Dispenser Pump & Fluid Refraction",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/handwash_video.mp4",
-    wireVideo: "assets/blender/HandWash_Wire0001-0250.mp4",
     image: "assets/blender/handwash_image.png",
     desc: "Realistic 3D Hand Wash pump dispenser model with translucent liquid plastic shading, dispenser nozzle detailing, and smooth product visualization."
   },
@@ -169,7 +164,6 @@ const MODELS_DATA = [
     imgSub: "Micro-surface Engraving & Caustics",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/gold_chain_turntable.mp4",
-    wireVideo: "assets/blender/Chain_Wire0001-0250.mp4",
     image: "assets/blender/gold_chain_profile.png",
     desc: "Intricate 3D gold pendant and faceted necklace chain model with high-specular metallic reflections, micro-surface engraving, and 360° presentation."
   },
@@ -183,7 +177,6 @@ const MODELS_DATA = [
     imgSub: "High-Tolerance Interlocking Teeth",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/machinery_video.mp4",
-    wireVideo: "assets/blender/Machinery%20vedio_Wire0001-0140.mp4",
     image: "assets/blender/machinery_image.png",
     desc: "Complex multi-stage mechanical gear assembly and articulated industrial rig model, designed with high-tolerance interlocking teeth and technical precision."
   },
@@ -197,7 +190,6 @@ const MODELS_DATA = [
     imgSub: "Exterior PBR Shaders & Dark Volumetrics",
     gpu: GPU_RENDER_BADGE,
     video: "assets/blender/building_turntable.mp4",
-    wireVideo: "assets/blender/Building_Wire0001-0220.mp4",
     image: "assets/blender/building_profile.png",
     desc: "Exterior night architecture featuring dark volumetric atmospheric lighting alongside high-fidelity structural materials and architectural camera flythrough."
   },
@@ -222,8 +214,8 @@ const MODELS_DATA = [
 const IMAGE_ONLY_MODELS_DATA = [
   { id: "car", title: "Sports Car", period: "2023 to 2024", image: "assets/blender/car_profile.png", topologyImage: null },
   { id: "repellent", title: "Mosquito Repellent", period: "2023 to 2024", image: "assets/blender/repellent_profile.png", topologyImage: null },
-  { id: "watercan", title: "Water Can", period: "2023 to 2024", image: "assets/blender/water_can_profile.png", topologyImage: "assets/blender/water_can_profile_Wire0001.png" },
-  { id: "idcard", title: "Student ID Card", period: "2023 to 2024", image: "assets/blender/id_card_profile.png", topologyImage: "assets/blender/id_card_profile_Wire0001.png" },
+  { id: "watercan", title: "Water Can", period: "2023 to 2024", image: "assets/blender/water_can_profile.png", topologyImage: null },
+  { id: "idcard", title: "Student ID Card", period: "2023 to 2024", image: "assets/blender/id_card_profile.png", topologyImage: null },
   { id: "gear", title: "Industrial Gear Component", period: "2023 to 2024", image: "assets/blender/gear_component.png", topologyImage: null },
   { id: "weapon", title: "Tactical Combat Weapon", period: "2023 to 2024", image: "assets/blender/gun_profile.png", topologyImage: null },
   { id: "espresso", title: "Espresso Coffee Maker", period: "2023 to 2024", image: "assets/blender/Espresso%20Coffee%20Maker.png", topologyImage: null },
@@ -1122,19 +1114,19 @@ function populateImageModelsGrid() {
 }
 
 function getAll3DSliderItems() {
+  const sliderExcludeIds = new Set(['watercan', 'idcard', 'gear']);
   const stillItems = IMAGE_ONLY_MODELS_DATA
-    .filter(m => !m.isPlaceholder && m.image)
-    .map(m => ({ title: m.title, image: m.image, topologyImage: m.topologyImage || null }));
+    .filter(m => !m.isPlaceholder && m.image && !sliderExcludeIds.has(m.id))
+    .map(m => ({ title: m.title, image: m.image, topologyImage: null }));
 
   const turntableStills = MODELS_DATA
-    .filter(m => m.image)
+    .filter(m => m.image && m.id !== 9)
     .map(m => ({ title: m.title, image: m.image, topologyImage: null }));
 
   const extraSliderStills = [
     { title: "Precision Fountain Pen Set", image: "assets/blender/Pen_Set_1.png" },
     { title: "Zudio Storefront Exterior Render", image: "assets/blender/Zudio.png" },
     { title: "HW 9V Battery Alternate Angle", image: "assets/blender/hw_battery_img_2.png" },
-    { title: "Industrial Machinery Alternate Render", image: "assets/blender/machinery_img_2.png" },
     { title: "Studio Cinema Camera Angle 1", image: "assets/blender/Camera.png" },
     { title: "Studio Cinema Camera Angle 2", image: "assets/blender/Camera%20(1).png" }
   ];
@@ -2212,6 +2204,13 @@ function initComicTrainScrollbar() {
 
   window.addEventListener('wheel', () => {
     if (cruiseDir !== 0) setGearState(0);
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', (e) => {
+    if (cruiseDir === 0) return;
+    if (gearbox && gearbox.contains(e.target)) return;
+    if (gearboxBottom && gearboxBottom.contains(e.target)) return;
+    setGearState(0);
   }, { passive: true });
 
   window.addEventListener('scroll', () => {

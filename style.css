@@ -1784,6 +1784,8 @@ body {
   flex-direction: column;
   align-items: center;
   background: transparent;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
   border: none;
   padding: 0;
   cursor: pointer;
@@ -2481,18 +2483,21 @@ button,
   .floating-pill-dock {
     flex-wrap: wrap !important;
     justify-content: center !important;
-    bottom: 114px !important;
-    width: calc(100vw - 24px) !important;
-    max-width: 360px !important;
-    padding: 0.55rem 0.6rem !important;
+    bottom: 0px !important;
+    width: calc(100vw - 12px) !important;
+    max-width: calc(100vw - 12px) !important;
+    padding: 0.55rem 0.6rem 0.7rem !important;
     gap: 0.35rem !important;
-    border-radius: 16px !important;
-    border-bottom: 3px solid var(--ink) !important;
-    box-shadow: 5px 5px 0 var(--ink) !important;
-    transform: translate(-50%, calc(100% + 120px)) !important;
+    border-radius: 16px 16px 0 0 !important;
+    border-bottom: none !important;
+    box-shadow: 0 -4px 0 var(--ink) !important;
+    transform: translate(-50%, 140px) !important;
   }
   .floating-pill-dock.is-nav-open {
     transform: translate(-50%, 0px) !important;
+  }
+  .comic-cat-toggle.is-open {
+    bottom: 78px !important;
   }
   .floating-pill-dock .dock-brand,
   .floating-pill-dock .dock-sep {
