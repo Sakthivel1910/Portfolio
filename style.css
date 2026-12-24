@@ -1758,6 +1758,7 @@ body {
 /* Collapsible Dock — Flush Against Bottom Screen Edge (Zero Gap, No Fade) */
 .floating-pill-dock {
   bottom: 0px !important;
+  z-index: 9993 !important;
   border-bottom: none !important;
   border-bottom-left-radius: 0 !important;
   border-bottom-right-radius: 0 !important;
@@ -1779,7 +1780,7 @@ body {
   left: 50%;
   transform: translateX(-50%) translateY(0px);
   transform-origin: bottom center;
-  z-index: 105;
+  z-index: 9994;
   display: flex;
   flex-direction: column;
   align-items: center;
