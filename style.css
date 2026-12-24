@@ -616,13 +616,15 @@ button,
   touch-action: manipulation;
 }
 
-@media (max-width: 767px) {
-  .section-block,
-  .model-space-entry,
-  .game-space-row {
-    content-visibility: auto;
-    contain-intrinsic-size: 480px;
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .game-media-stage .hud-pill.opacity-0,
+  .model-video-frame .hud-pill.opacity-0,
+  #img-models-grid .hud-pill.opacity-0 {
+    opacity: 1 !important;
   }
+}
+
+@media (max-width: 767px) {
   .space-float,
   .space-float-slow,
   .text-float-item,
@@ -2436,13 +2438,15 @@ button,
   touch-action: manipulation;
 }
 
-@media (max-width: 767px) {
-  .section-block,
-  .model-space-entry,
-  .game-space-row {
-    content-visibility: auto;
-    contain-intrinsic-size: 480px;
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .game-media-stage .hud-pill.opacity-0,
+  .model-video-frame .hud-pill.opacity-0,
+  #img-models-grid .hud-pill.opacity-0 {
+    opacity: 1 !important;
   }
+}
+
+@media (max-width: 767px) {
   .space-float,
   .space-float-slow,
   .text-float-item,
@@ -2475,7 +2479,7 @@ button,
 
 @media (max-width: 639px) {
   .space-main {
-    padding: 1.25rem 2.35rem 5.5rem 1.85rem;
+    padding: 1.25rem 3.15rem 5.5rem 1.85rem;
   }
   .comic-spiral-ring {
     width: 22px;
