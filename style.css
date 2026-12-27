@@ -573,6 +573,7 @@ body {
   .game-space-row {
     grid-template-columns: 7fr 5fr;
     gap: 3rem;
+    align-items: stretch;
   }
 }
 
@@ -1106,15 +1107,43 @@ button,
   }
 }
 
-.skills-grid-4 {
+.skills-grid-4,
+.tech-opt-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.75rem;
 }
 
-@media (min-width: 640px) { .skills-grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .skills-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 640px) { .skills-grid-4, .tech-opt-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .skills-grid-4, .tech-opt-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.game-app-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 18px;
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #050912;
+}
+
+@media (min-width: 1024px) {
+  .game-info-col .game-app-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .game-app-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 14px;
+  }
+}
 
 .floating-skill-tile {
   padding: 1.35rem;
@@ -1183,6 +1212,120 @@ button,
 }
 
 .studio-lightbox.is-open { display: flex; }
+
+/* Centered Comic Email App Picker Modal */
+.comic-email-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  background: rgba(17, 24, 39, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.comic-email-modal.is-open {
+  display: flex;
+}
+
+.comic-email-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--val-cream);
+  background-image: radial-gradient(rgba(225, 29, 72, 0.08) 1px, transparent 1px);
+  background-size: 10px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 7px 7px 0 var(--val-red);
+  padding: 1.35rem 1.45rem 1rem;
+  overflow: visible;
+}
+
+.comic-email-card .timeline-node {
+  left: 50% !important;
+  top: -9px !important;
+  transform: translateX(-50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 999px !important;
+  background: var(--val-red) !important;
+  border: 3px solid var(--ink) !important;
+  box-shadow: 0 2px 0 var(--ink) !important;
+}
+
+.comic-email-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid rgba(17, 24, 39, 0.15);
+}
+
+.comic-email-title {
+  font-family: var(--font-comic-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.comic-email-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
+@media (min-width: 480px) {
+  .comic-email-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.comic-email-actions > a,
+.comic-email-actions > button {
+  justify-content: center;
+  width: 100%;
+}
+
+.comic-email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed rgba(17, 24, 39, 0.18);
+}
+
+.comic-email-input {
+  width: 100%;
+  background: #fffdf8;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  box-shadow: 2px 2px 0 rgba(17, 24, 39, 0.9);
+  outline: none;
+  resize: vertical;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.comic-email-input:focus {
+  border-color: #e11d48;
+  box-shadow: 3px 3px 0 #e11d48;
+  transform: translate(-1px, -1px);
+}
+
+body.has-bullet-cursor .comic-email-card input,
+body.has-bullet-cursor .comic-email-card textarea,
+body.has-bullet-cursor .comic-email-card button,
+body.has-bullet-cursor .comic-email-card a {
+  cursor: none !important;
+}
 
 .studio-lightbox > div {
   width: fit-content !important;
@@ -1731,10 +1874,7 @@ body {
 }
 
 .sprite-card-2d.is-selected > div:last-child {
-  text-decoration: underline;
-  text-decoration-color: var(--val-red);
-  text-decoration-thickness: 2.5px;
-  text-underline-offset: 3px;
+  color: var(--val-red) !important;
 }
 
 /* 3-Column Metrics Strip on Desktop (8.2 CGPA, Unity 3D, G-Forge) */

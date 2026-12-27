@@ -14,6 +14,7 @@ const GAMES_DATA = [
     num: "GAME 01",
     year: "2026",
     title: "Last Light",
+    icon: "assets/games/Last%20Light%20Icon.png",
     spec1: "Unity 6 • C# Scripting",
     spec2: "First-Person Psychological Horror • Play Store Release",
     trailer: "assets/games/LastLight_PlayStore_Trailer.mp4",
@@ -850,17 +851,86 @@ function bindLightboxControls() {
 // 8. HERO AVATAR & CONTACT COPY
 // =============================================================================
 function initHeroAndContact() {
+  const email = 'sakthivelramamoorthy3@gmail.com';
+  const copyAddress = () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(() => showToast(`Copied: ${email}`)).catch(() => showToast(email));
+    } else {
+      showToast(email);
+    }
+  };
+
   const copyBtn = document.getElementById('btn-cta-copy');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const email = 'sakthivelramamoorthy3@gmail.com';
+  if (copyBtn) copyBtn.addEventListener('click', copyAddress);
+
+  const emailModal = document.getElementById('email-picker-modal');
+  const emailClose = document.getElementById('email-modal-close');
+  const emailCopy = document.getElementById('email-modal-copy');
+  const emailQuickForm = document.getElementById('email-quick-form');
+  const emailQuickSubject = document.getElementById('email-quick-subject');
+  const emailQuickBody = document.getElementById('email-quick-body');
+  const emailQuickCopy = document.getElementById('email-quick-copy');
+
+  function openEmailModal() {
+    if (!emailModal) return;
+    emailModal.classList.add('is-open');
+    emailModal.setAttribute('aria-hidden', 'false');
+    if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+  }
+
+  function closeEmailModal() {
+    if (!emailModal) return;
+    emailModal.classList.remove('is-open');
+    emailModal.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      openEmailModal();
+    });
+  });
+
+  if (emailQuickForm) {
+    emailQuickForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subject = (emailQuickSubject?.value || '').trim();
+      const body = (emailQuickBody?.value || '').trim();
+      const params = new URLSearchParams({ view: 'cm', to: email });
+      if (subject) params.set('su', subject);
+      if (body) params.set('body', body);
+      window.open(`https://mail.google.com/mail/?${params.toString()}`, '_blank', 'noopener,noreferrer');
+      closeEmailModal();
+    });
+  }
+
+  if (emailQuickCopy) {
+    emailQuickCopy.addEventListener('click', () => {
+      const subject = (emailQuickSubject?.value || '').trim();
+      const body = (emailQuickBody?.value || '').trim();
+      const formatted = [
+        `To: ${email}`,
+        subject ? `Subject: ${subject}` : null,
+        body ? `\n${body}` : null
+      ].filter(Boolean).join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => showToast(`Copied: ${email}`)).catch(() => showToast(email));
+        navigator.clipboard.writeText(formatted).then(() => showToast('Message & email copied!')).catch(() => showToast('Copied!'));
       } else {
-        showToast(email);
+        showToast('Copied!');
       }
     });
   }
+
+  if (emailClose) emailClose.addEventListener('click', closeEmailModal);
+  if (emailCopy) emailCopy.addEventListener('click', copyAddress);
+  if (emailModal) {
+    emailModal.addEventListener('click', (e) => {
+      if (e.target === emailModal) closeEmailModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeEmailModal();
+  });
 }
 
 // =============================================================================
@@ -915,7 +985,8 @@ function renderGamesSection() {
     return `
       <div class="game-space-row reveal-block" id="game-card-${game.id}">
         ${mediaHtml}
-        <div class="flex flex-col justify-between gap-5">
+        <div class="game-info-col flex flex-col justify-center gap-5 relative">
+          ${game.icon ? `<img src="${game.icon}" alt="${game.title} Icon" class="game-app-icon" loading="lazy" decoding="async" />` : ''}
           <div>
             <div class="flex flex-wrap items-center gap-2.5 mb-3">
               <span class="hud-pill">${game.num}</span>
